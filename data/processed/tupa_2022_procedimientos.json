@@ -1,0 +1,309 @@
+[
+  {
+    "numero_procedimiento": 1,
+    "dependencia": "Secretaría General (SG)",
+    "denominacion": "Constancia de Grado Académico y/o Título Profesional",
+    "requisitos": [
+      "1. Formato Único de Trámite (FUT) dirigido al Secretario General.",
+      "2. Realizar el pago por derecho de trámite en el Banco de la Nación o caja UNS.",
+      "3. Copia simple del DNI vigente."
+    ],
+    "costo": "Según tasa TUPA vigente (Banco de la Nación)",
+    "plazo_dias_habiles": 5,
+    "calificacion": "Aprobación Automática",
+    "palabras_clave": [
+      "constancia de grado",
+      "titulo profesional",
+      "secretaria general",
+      "fut"
+    ]
+  },
+  {
+    "numero_procedimiento": 9,
+    "dependencia": "Dirección de Admisión (DA)",
+    "denominacion": "Constancia de Ingreso a la Universidad",
+    "requisitos": [
+      "1. Formato Único de Trámite (FUT) dirigido al Director de Admisión.",
+      "2. Recibo de pago por derecho de trámite en Banco de la Nación o caja UNS.",
+      "3. Copia simple de DNI."
+    ],
+    "costo": "Según tasa TUPA vigente",
+    "plazo_dias_habiles": 3,
+    "calificacion": "Aprobación Automática",
+    "palabras_clave": [
+      "constancia de ingreso",
+      "admisión",
+      "ingresante",
+      "fut"
+    ]
+  },
+  {
+    "numero_procedimiento": 11,
+    "dependencia": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "denominacion": "Matrícula Regular por Semestre Académico",
+    "requisitos": [
+      "1. Haber aprobado los prerrequisitos curriculares del plan de estudios de Ingeniería Agroindustrial.",
+      "2. No tener deudas académicas ni administrativas con la universidad.",
+      "3. Registro en el sistema informático institucional de matrícula dentro de las fechas fijadas en el calendario académico."
+    ],
+    "costo": "Gratuito para estudiantes regulares dentro del plazo oficial",
+    "plazo_dias_habiles": 1,
+    "calificacion": "Aprobación Automática",
+    "palabras_clave": [
+      "matricula regular",
+      "semestre academico",
+      "prerrequisitos",
+      "agroindustrial"
+    ]
+  },
+  {
+    "numero_procedimiento": 12,
+    "dependencia": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "denominacion": "Matrícula Extemporánea",
+    "requisitos": [
+      "1. Solicitud mediante FUT dirigido al Decano de la Facultad de Ingeniería justificando el motivo extemporáneo.",
+      "2. Comprobante de pago por derecho de matrícula extemporánea en caja UNS o Banco de la Nación.",
+      "3. Récord académico que verifique el cumplimiento de prerrequisitos."
+    ],
+    "costo": "Tasa por extemporaneidad según TUPA",
+    "plazo_dias_habiles": 3,
+    "calificacion": "Evaluación Previa con Silencio Negativo",
+    "palabras_clave": [
+      "matricula extemporanea",
+      "fuera de plazo",
+      "decanato",
+      "fut"
+    ]
+  },
+  {
+    "numero_procedimiento": 13,
+    "dependencia": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "denominacion": "Reserva de Matrícula",
+    "requisitos": [
+      "1. Solicitud mediante FUT dirigido al Decano de la Facultad de Ingeniería.",
+      "2. Documento sustentatorio que acredite la causal (salud, motivos laborales, económicos o personales debidamente acreditados).",
+      "3. Comprobante de pago por derecho de trámite.",
+      "4. Constancia de no adeudo a la biblioteca ni a los laboratorios de la escuela."
+    ],
+    "costo": "Según tasa TUPA vigente",
+    "plazo_dias_habiles": 7,
+    "calificacion": "Evaluación Previa sujeta a Resolución Decanal",
+    "palabras_clave": [
+      "reserva de matricula",
+      "dejar de estudiar",
+      "salud",
+      "justificacion",
+      "resolucion decanal"
+    ]
+  },
+  {
+    "numero_procedimiento": 14,
+    "dependencia": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "denominacion": "Reanudación de Estudios",
+    "requisitos": [
+      "1. Solicitud mediante FUT dirigido al Decano de la Facultad de Ingeniería solicitando el reingreso.",
+      "2. Copia de la resolución decanal que autorizó la reserva de matrícula o cese temporal.",
+      "3. Comprobante de pago por derecho de reanudación.",
+      "4. Récord de notas para actualización curricular en la escuela."
+    ],
+    "costo": "Según tasa TUPA vigente",
+    "plazo_dias_habiles": 5,
+    "calificacion": "Evaluación Previa con emisión de Resolución",
+    "palabras_clave": [
+      "reanudacion de estudios",
+      "reingreso",
+      "retomar carrera",
+      "fut"
+    ]
+  },
+  {
+    "numero_procedimiento": 15,
+    "dependencia": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "denominacion": "Rectificación de Matrícula (Inclusión o Retiro de Cursos)",
+    "requisitos": [
+      "1. Solicitud vía FUT dirigida al Director de la Escuela Profesional de Ingeniería Agroindustrial dentro del plazo del calendario académico.",
+      "2. Ficha de matrícula actual.",
+      "3. Comprobante de pago de la tasa correspondiente si supera los plazos regulares.",
+      "4. Visto bueno del docente consejero o tutor académico."
+    ],
+    "costo": "Según tasa TUPA vigente",
+    "plazo_dias_habiles": 3,
+    "calificacion": "Evaluación Previa por Dirección de Escuela",
+    "palabras_clave": [
+      "rectificacion de matricula",
+      "retiro de curso",
+      "inclusion de curso",
+      "tutor"
+    ]
+  },
+  {
+    "numero_procedimiento": 16,
+    "dependencia": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "denominacion": "Certificados de Estudios y Récord Académico",
+    "requisitos": [
+      "1. Formato Único de Trámite (FUT) dirigido al Decano de la Facultad.",
+      "2. Comprobante de pago por concepto de Certificado de Estudios en caja UNS o Banco de la Nación.",
+      "3. Dos (02) fotografías tamaño carné a color con fondo blanco.",
+      "4. Constancia de no adeudo emitida por biblioteca central y laboratorios."
+    ],
+    "costo": "Tasa por ciclo o certificado oficial según TUPA",
+    "plazo_dias_habiles": 7,
+    "calificacion": "Evaluación Previa y expedición con firma de Decano",
+    "palabras_clave": [
+      "certificado de estudios",
+      "record academico",
+      "notas oficiales",
+      "fut",
+      "fotografias"
+    ]
+  },
+  {
+    "numero_procedimiento": 17,
+    "dependencia": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "denominacion": "Constancias Académicas (Orden de Mérito, Tercio Superior, Egresado)",
+    "requisitos": [
+      "1. FUT dirigido al Decano de la Facultad de Ingeniería especificando el tipo de constancia requerida.",
+      "2. Comprobante de pago por derecho de constancia.",
+      "3. Para constancia de egresado: Récord académico con los 210+ créditos concluidos del plan curricular."
+    ],
+    "costo": "Según tasa TUPA vigente",
+    "plazo_dias_habiles": 5,
+    "calificacion": "Aprobación Automática con verificación en sistema",
+    "palabras_clave": [
+      "constancia de egresado",
+      "orden de merito",
+      "tercio superior",
+      "promedio ponderado"
+    ]
+  },
+  {
+    "numero_procedimiento": 18,
+    "dependencia": "Facultad de Ingeniería / Comisión de Prácticas Preprofesionales",
+    "denominacion": "Carta de Presentación para Prácticas Preprofesionales (PPP)",
+    "requisitos": [
+      "1. FUT dirigido al Presidente de la Comisión de Prácticas Preprofesionales de la Facultad de Ingeniería.",
+      "2. Récord académico que verifique como mínimo haber concluido el 8vo ciclo o contar con 140 créditos aprobados en Ingeniería Agroindustrial.",
+      "3. Datos de la empresa receptora: Razón social, RUC, dirección, área de prácticas y nombre del representante o jefe directo.",
+      "4. Comprobante de pago por derecho de trámite de carta de presentación."
+    ],
+    "costo": "Según tasa fijada por Facultad de Ingeniería",
+    "plazo_dias_habiles": 3,
+    "calificacion": "Aprobación sujeta a verificación de requisitos por Comisión",
+    "palabras_clave": [
+      "carta de presentacion",
+      "practicas preprofesionales",
+      "140 creditos",
+      "empresa",
+      "comision ppp"
+    ]
+  },
+  {
+    "numero_procedimiento": 19,
+    "dependencia": "Facultad de Ingeniería / Decanato",
+    "denominacion": "Grado Académico de Bachiller en Ingeniería Agroindustrial",
+    "requisitos": [
+      "1. Carpeta con solicitud vía FUT dirigida al Decano de la Facultad de Ingeniería.",
+      "2. Certificado de estudios original de los 10 ciclos concluidos.",
+      "3. Constancia de egresado expedida por la Facultad.",
+      "4. Aprobación y sustentación de un Trabajo de Investigación o Trabajo de Bachillerato según Ley Universitaria 30220.",
+      "5. Constancia de conocimiento de idioma extranjero en nivel intermedio o básico según reglamento.",
+      "6. Constancia de no adeudo institucional (biblioteca, laboratorios, bienestar).",
+      "7. Cuatro (04) fotografías tamaño pasaporte en traje formal y fondo blanco.",
+      "8. Recibo de pago por derecho de Grado de Bachiller según TUPA."
+    ],
+    "costo": "Según tasa TUPA para Grado de Bachiller",
+    "plazo_dias_habiles": 30,
+    "calificacion": "Evaluación por Comisión de Grados y aprobación en Consejo de Facultad",
+    "palabras_clave": [
+      "bachiller",
+      "grado academico",
+      "trabajo de investigacion",
+      "idioma extranjero",
+      "consejo de facultad"
+    ]
+  },
+  {
+    "numero_procedimiento": 20,
+    "dependencia": "Facultad de Ingeniería / Decanato",
+    "denominacion": "Título Profesional de Ingeniero Agroindustrial",
+    "requisitos": [
+      "1. Carpeta con FUT dirigido al Decano de la Facultad de Ingeniería.",
+      "2. Copia autenticada del Grado Académico de Bachiller en Ingeniería Agroindustrial.",
+      "3. Aprobación de Tesis de Grado o Trabajo de Suficiencia Profesional.",
+      "4. Acta de sustentación y defensa pública aprobatoria del jurado evaluador.",
+      "5. Constancia de Prácticas Preprofesionales concluidas y aprobadas (mínimo 360 horas).",
+      "6. Comprobante de pago por derecho de Título Profesional.",
+      "7. Fotografías tamaño pasaporte y constancias de no adeudo actualizadas."
+    ],
+    "costo": "Según tasa TUPA para Título Profesional",
+    "plazo_dias_habiles": 45,
+    "calificacion": "Aprobación en Consejo de Facultad y ratificación por Consejo Universitario",
+    "palabras_clave": [
+      "titulo profesional",
+      "ingeniero agroindustrial",
+      "tesis",
+      "sustentacion",
+      "consejo universitario"
+    ]
+  },
+  {
+    "numero_procedimiento": 23,
+    "dependencia": "Facultad de Ingeniería / Escuela de Agroindustrial",
+    "denominacion": "Nombramiento de Asesor para Trabajo de Investigación / Tesis",
+    "requisitos": [
+      "1. Solicitud vía FUT dirigida al Director de la Escuela Profesional de Ingeniería Agroindustrial.",
+      "2. Plan o perfil del proyecto de tesis en formato digital y físico.",
+      "3. Carta de aceptación del docente propuesto como asesor (docente ordinario o contratado calificado).",
+      "4. Récord de notas o constancia de egresado."
+    ],
+    "costo": "Gratuito / Tasa administrativa menor",
+    "plazo_dias_habiles": 10,
+    "calificacion": "Aprobación por Consejo de Facultad",
+    "palabras_clave": [
+      "nombramiento de asesor",
+      "tesis",
+      "plan de tesis",
+      "investigacion formativa"
+    ]
+  },
+  {
+    "numero_procedimiento": 24,
+    "dependencia": "Facultad de Ingeniería / Escuela de Agroindustrial",
+    "denominacion": "Nombramiento de Jurado Evaluador de Proyecto de Tesis",
+    "requisitos": [
+      "1. FUT dirigido al Director de Escuela adjuntando informe favorable del asesor.",
+      "2. Tres (03) ejemplares del proyecto de investigación o tesis estructurado según líneas de investigación agroindustriales.",
+      "3. Comprobante de pago por derecho de revisión de proyecto de tesis."
+    ],
+    "costo": "Según tasa TUPA vigente",
+    "plazo_dias_habiles": 15,
+    "calificacion": "Evaluación por Dirección de Escuela y designación de tres docentes evaluadores",
+    "palabras_clave": [
+      "jurado evaluador",
+      "proyecto de tesis",
+      "tres docentes",
+      "dictamen"
+    ]
+  },
+  {
+    "numero_procedimiento": 30,
+    "dependencia": "Facultad de Ingeniería / Escuela de Agroindustrial",
+    "denominacion": "Convalidación y Homologación de Asignaturas",
+    "requisitos": [
+      "1. FUT dirigido al Decano de la Facultad de Ingeniería dentro de las fechas de calendario académico.",
+      "2. Certificados oficiales de estudios de la universidad de origen (si es traslado externo) o récord académico (si es traslado interno).",
+      "3. Sílabos visados y autenticados de cada asignatura aprobada en la universidad de origen.",
+      "4. Comprobante de pago por derecho de convalidación por asignatura según TUPA."
+    ],
+    "costo": "Tasa por curso convalidado según TUPA",
+    "plazo_dias_habiles": 20,
+    "calificacion": "Evaluación técnica por Comisión Curricular de Agroindustrial",
+    "palabras_clave": [
+      "convalidacion",
+      "homologacion",
+      "silabos visados",
+      "traslado",
+      "cursos"
+    ]
+  }
+]

@@ -1,0 +1,237 @@
+[
+  {
+    "expediente_id": "EXP-2026-AGRO-0021",
+    "fecha_registro": "07/11/2026 18:35",
+    "codigo_estudiante": "0202314040",
+    "nombres_apellidos": "Kenneth Alessandro Murriel Zarzosa",
+    "dni": "76843958",
+    "correo_institucional": "kmurrielz@uns.edu.pe",
+    "ciclo": "VIII Ciclo",
+    "telefono": "943-123456",
+    "direccion": "Nuevo Chimbote, Áncash",
+    "numero_tupa": 11,
+    "tramite_nombre": "Matrícula Regular por Semestre Académico",
+    "categoria": "Matrícula y Estudios",
+    "autoridad_destinatario": "Señor Decano de la Facultad de Ingeniería",
+    "plazo_resolucion": "1 día hábil",
+    "tasa_tupa": "Gratuito (dentro del cronograma oficial)",
+    "empresa_receptora": null,
+    "representante_empresa": null,
+    "fundamentacion": "Habiendo cumplido con los prerrequisitos curriculares del semestre académico y no registrando adeudo alguno, solicito se sirva ordenar la confirmación y consolidación de mi matrícula regular en las asignaturas correspondientes.",
+    "requisitos_adjuntos": [
+      "Haber aprobado asignaturas prerrequisito del plan de estudios",
+      "No registrar adeudos en Biblioteca Central ni laboratorios de especialidad",
+      "Ficha de matrícula electrónica registrada en el sistema académico"
+    ],
+    "estado_actual": "APROBADO",
+    "historial_estados": [
+      {
+        "estado": "BORRADOR",
+        "fecha": "07/11/2026 18:35",
+        "observacion": "Solicitud generada mediante Asistente Interactivo FUT de Nexus IA",
+        "autor": "Estudiante"
+      },
+      {
+        "estado": "ENVIADO_MESA_PARTES",
+        "fecha": "07/11/2026 18:35",
+        "observacion": "Ingresado en Mesa de Partes Virtual UNS con firma digital del alumno",
+        "autor": "Mesa de Partes"
+      },
+      {
+        "estado": "EN_EVALUACION",
+        "fecha": "07/11/2026 18:35",
+        "observacion": "Expediente admitido a trámite. En revisión curricular por Comisión / Decanato",
+        "autor": "Comisión Académica"
+      },
+      {
+        "estado": "APROBADO",
+        "fecha": "07/11/2026 18:35",
+        "observacion": "Trámite resuelto favorablemente. Documento y proveído oficial emitido conforme.",
+        "autor": "Decanato"
+      }
+    ]
+  },
+  {
+    "expediente_id": "EXP-2026-AGRO-0020",
+    "fecha_registro": "07/11/2026 17:28",
+    "codigo_estudiante": "0202114001",
+    "nombres_apellidos": "Kenneth Murriel",
+    "dni": "73458921",
+    "correo_institucional": "kmurrielz@uns.edu.pe",
+    "ciclo": "VIII Ciclo",
+    "telefono": "943-123456",
+    "direccion": "Nuevo Chimbote, Áncash",
+    "numero_tupa": 18,
+    "tramite_nombre": "Carta de Presentación para Prácticas Preprofesionales (PPP)",
+    "categoria": "Prácticas Preprofesionales",
+    "autoridad_destinatario": "Señor Presidente de la Comisión Permanente de PPP - Agroindustrial",
+    "plazo_resolucion": "3 días hábiles",
+    "tasa_tupa": "Tasa de Facultad según TUPA",
+    "empresa_receptora": "Danper Trujillo S.A.C.",
+    "representante_empresa": "Ing. Carlos Mendoza",
+    "fundamentacion": "Habiendo alcanzado los 140 créditos aprobados requeridos por el Art. 15 del Reglamento R.R. N.° 026-92-UNS, solicito a su digna comisión se sirva emitir la Carta de Presentación Oficial dirigida a la empresa receptora con el fin de iniciar formalmente mis Prácticas Preprofesionales. Informo que las prácticas se ejecutarán en: 'Danper Trujillo S.A.C.', a cargo de: 'Ing. Carlos Mendoza.",
+    "requisitos_adjuntos": [
+      "FUT dirigido al Presidente de la Comisión Permanente de PPP",
+      "Récord de notas que acredite al menos 140 créditos aprobados y estar cursando o haber concluido el 8vo ciclo",
+      "Razón social, RUC y dirección física de la empresa agroindustrial receptora",
+      "Nombre, cargo y correo del representante de la empresa o gerente de planta",
+      "Copia simple de DNI vigente y constancia de no adeudo"
+    ],
+    "estado_actual": "BORRADOR",
+    "historial_estados": [
+      {
+        "estado": "BORRADOR",
+        "fecha": "07/11/2026 17:28",
+        "observacion": "Solicitud generada mediante Asistente Interactivo FUT de Nexus IA",
+        "autor": "Estudiante"
+      }
+    ]
+  },
+  {
+    "expediente_id": "EXP-2026-AGRO-0019",
+    "fecha_registro": "07/11/2026 17:28",
+    "codigo_estudiante": "0202114001",
+    "nombres_apellidos": "Kenneth Alessandro Murriel Zarzosa",
+    "dni": "73458921",
+    "correo_institucional": "kmurrielz@uns.edu.pe",
+    "ciclo": "VIII Ciclo",
+    "telefono": "943-123456",
+    "direccion": "Nuevo Chimbote, Áncash",
+    "numero_tupa": 13,
+    "tramite_nombre": "Reserva de Matrícula",
+    "categoria": "Matrícula y Estudios",
+    "autoridad_destinatario": "Señor Decano de la Facultad de Ingeniería",
+    "plazo_resolucion": "7 días hábiles",
+    "tasa_tupa": "Tasa TUPA vigente",
+    "empresa_receptora": null,
+    "representante_empresa": null,
+    "fundamentacion": "Por motivos de salud comprobados solicito reserva de matrícula por 1 semestre.",
+    "requisitos_adjuntos": [
+      "FUT dirigido al Decano de la Facultad de Ingeniería",
+      "Documentación sustentatoria de causal (certificado médico visado, contrato laboral o motivos socioeconómicos)",
+      "Comprobante de pago por derecho de trámite de reserva",
+      "Constancia de no adeudo a Biblioteca Central ni laboratorios de la escuela"
+    ],
+    "estado_actual": "ENVIADO_MESA_PARTES",
+    "historial_estados": [
+      {
+        "estado": "BORRADOR",
+        "fecha": "07/11/2026 17:28",
+        "observacion": "Solicitud generada mediante Asistente Interactivo FUT de Nexus IA",
+        "autor": "Estudiante"
+      },
+      {
+        "estado": "ENVIADO_MESA_PARTES",
+        "fecha": "07/11/2026 17:28",
+        "observacion": "Presentado en ventanilla virtual",
+        "autor": "Administración"
+      }
+    ]
+  },
+  {
+    "expediente_id": "EXP-2026-AGRO-0018",
+    "fecha_registro": "04/11/2026 10:15",
+    "codigo_estudiante": "0202114001",
+    "nombres_apellidos": "Murriel Zarzosa, Kenneth Alessandro",
+    "dni": "73458921",
+    "correo_institucional": "kmurrielz@uns.edu.pe",
+    "ciclo": "VIII Ciclo",
+    "telefono": "943-456789",
+    "direccion": "Urb. Bellamar Mz. E Lt. 12, Nuevo Chimbote",
+    "numero_tupa": 18,
+    "tramite_nombre": "Carta de Presentación para Prácticas Preprofesionales (PPP)",
+    "categoria": "Prácticas Preprofesionales",
+    "autoridad_destinatario": "Señor Presidente de la Comisión Permanente de PPP - Agroindustrial",
+    "plazo_resolucion": "3 días hábiles",
+    "tasa_tupa": "Tasa Facultad según TUPA",
+    "empresa_receptora": "Agroindustrias del Santa S.A.C.",
+    "representante_empresa": "Ing. Roberto Sánchez Paredes (Gerente de Planta)",
+    "fundamentacion": "Habiendo alcanzado los 140 créditos aprobados del plan curricular de Ingeniería Agroindustrial, solicito la emisión de la Carta de Presentación Oficial dirigida a Agroindustrias del Santa S.A.C. para formalizar el inicio de mis prácticas.",
+    "requisitos_adjuntos": [
+      "Formato Único de Trámite (FUT) debidamente llenado",
+      "Récord de notas con 140 créditos aprobados",
+      "Copia de DNI vigente",
+      "Constancia de no adeudo institucional"
+    ],
+    "estado_actual": "EN_EVALUACION",
+    "historial_estados": [
+      {
+        "estado": "BORRADOR",
+        "fecha": "04/11/2026 10:15",
+        "observacion": "Generación de solicitud y borrador en Nexus IA",
+        "autor": "Estudiante"
+      },
+      {
+        "estado": "ENVIADO_MESA_PARTES",
+        "fecha": "04/11/2026 11:30",
+        "observacion": "Ingresado vía Mesa de Partes Virtual UNS con hoja de trámite",
+        "autor": "Mesa de Partes"
+      },
+      {
+        "estado": "EN_EVALUACION",
+        "fecha": "05/11/2026 09:00",
+        "observacion": "En revisión por la Comisión Permanente de PPP. Validación de 140 créditos conforme.",
+        "autor": "Comisión PPP"
+      },
+      {
+        "estado": "EN_EVALUACION",
+        "fecha": "18/11/2026 18:20",
+        "observacion": "Test de validación atómica",
+        "autor": "Administración"
+      }
+    ]
+  },
+  {
+    "expediente_id": "EXP-2026-AGRO-0016",
+    "fecha_registro": "28/10/2026 09:40",
+    "codigo_estudiante": "0202114001",
+    "nombres_apellidos": "Murriel Zarzosa, Kenneth Alessandro",
+    "dni": "73458921",
+    "correo_institucional": "kmurrielz@uns.edu.pe",
+    "ciclo": "VIII Ciclo",
+    "telefono": "943-456789",
+    "direccion": "Urb. Bellamar Mz. E Lt. 12, Nuevo Chimbote",
+    "numero_tupa": 16,
+    "tramite_nombre": "Certificado Oficial de Estudios y Récord Académico",
+    "categoria": "Certificados y Constancias",
+    "autoridad_destinatario": "Señor Decano de la Facultad de Ingeniería",
+    "plazo_resolucion": "7 días hábiles",
+    "tasa_tupa": "Tasa por ciclo según TUPA",
+    "empresa_receptora": null,
+    "representante_empresa": null,
+    "fundamentacion": "Requerir la acreditación oficial de asignaturas para postulación a estancia de investigación internacional en biotecnología agroalimentaria.",
+    "requisitos_adjuntos": [
+      "FUT dirigido al Decano de la Facultad",
+      "Comprobante de pago tasa TUPA Banco de la Nación",
+      "Dos fotografías tamaño carné",
+      "Constancia de no adeudo a biblioteca y laboratorios"
+    ],
+    "estado_actual": "APROBADO",
+    "historial_estados": [
+      {
+        "estado": "BORRADOR",
+        "fecha": "28/10/2026 09:40",
+        "observacion": "Generado en Nexus IA",
+        "autor": "Estudiante"
+      },
+      {
+        "estado": "ENVIADO_MESA_PARTES",
+        "fecha": "28/10/2026 10:20",
+        "observacion": "Recepción en ventanilla Decanato",
+        "autor": "Mesa de Partes"
+      },
+      {
+        "estado": "EN_EVALUACION",
+        "fecha": "29/10/2026 14:00",
+        "observacion": "Impresión de certificados oficiales en formato membretado",
+        "autor": "Dirección de Escuela"
+      },
+      {
+        "estado": "APROBADO",
+        "fecha": "02/11/2026 16:30",
+        "observacion": "Firmado por Decano. Documento entregado conforme.",
+        "autor": "Decanato FI"
+      }
+    ]
+  }
+]

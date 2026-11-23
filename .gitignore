@@ -1,0 +1,42 @@
+# =========================================================
+# Nexus IA (PY-AGRO-2026-C5) - .gitignore de seguridad
+# =========================================================
+
+# Secretos y variables de entorno (NUNCA versionar .env)
+.env
+.env.*
+!.env.example
+
+# Python cache y entornos virtuales
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Logs y archivos temporales
+*.log
+*.tmp
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.DS_Store
+Thumbs.db
+
+# Respaldos locales, videos y comprimidos pesados
+_backup_originales/
+*.rar
+*.zip
+*.mp4
+
+# Entregables académicos y archivos históricos (se conservan solo en local)
+docs/entregas_academicas/
+docs/INFORME_DETALLADO_*
+archive/
+data/raw/
+
+# Datos mutables en tiempo de ejecución (conservar carpeta)
+data/runtime/*.tmp
+data/runtime/chat_feedback_store.json

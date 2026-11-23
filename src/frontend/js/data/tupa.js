@@ -1,0 +1,122 @@
+export const TUPA_DATA = [
+  {
+    num: 11,
+    autoridad: "Señor Decano de la Facultad de Ingeniería",
+    nombre: "Matrícula Regular por Semestre Académico",
+    categoria: "Matrícula y Estudios",
+    dias: "1 día hábil",
+    costo: "Gratuito (dentro del cronograma oficial)",
+    calificacion: "Aprobación Automática",
+    requiere_empresa: false,
+    reqs: "Haber aprobado prerrequisitos curriculares del plan de estudios; no registrar deudas en biblioteca central ni laboratorios; registro virtual en plataforma oficial.",
+    fundamentacion_ejemplo: "Habiendo cumplido con los prerrequisitos curriculares del semestre académico y no registrando adeudo alguno, solicito se sirva ordenar la confirmación y consolidación de mi matrícula regular en las asignaturas correspondientes."
+  },
+  {
+    num: 12,
+    autoridad: "Señor Decano de la Facultad de Ingeniería",
+    nombre: "Matrícula Extemporánea",
+    categoria: "Matrícula y Estudios",
+    dias: "3 días hábiles",
+    costo: "Tasa por extemporaneidad según TUPA",
+    calificacion: "Evaluación Previa con Silencio Negativo",
+    requiere_empresa: false,
+    reqs: "FUT dirigido al Decano justificando motivo de fuerza mayor o salud; comprobante de pago por derecho extemporáneo en caja UNS o Banco de la Nación; récord de notas con prerrequisitos aprobados.",
+    fundamentacion_ejemplo: "Por motivos estrictamente justificados de fuerza mayor que impidieron mi registro oportuno, solicito a su despacho autorizar la matrícula extemporánea en las asignaturas de mi plan curricular."
+  },
+  {
+    num: 13,
+    autoridad: "Señor Decano de la Facultad de Ingeniería",
+    nombre: "Reserva de Matrícula",
+    categoria: "Matrícula y Estudios",
+    dias: "7 días hábiles",
+    costo: "Tasa TUPA vigente",
+    calificacion: "Evaluación Previa sujeta a Resolución Decanal",
+    requiere_empresa: false,
+    reqs: "FUT dirigido al Decano; documento sustentatorio de causal (médico, laboral o socioeconómico); comprobante de pago; constancia de no adeudo a biblioteca y laboratorios.",
+    fundamentacion_ejemplo: "Por motivos de salud y orden personal debidamente sustentados mediante documentos adjuntos, solicito se me conceda la reserva de matrícula para el presente semestre académico conforme a la normativa institucional."
+  },
+  {
+    num: 14,
+    autoridad: "Señor Decano de la Facultad de Ingeniería",
+    nombre: "Reanudación de Estudios",
+    categoria: "Matrícula y Estudios",
+    dias: "5 días hábiles",
+    costo: "Tasa TUPA vigente",
+    calificacion: "Evaluación Previa con Resolución Decanal",
+    requiere_empresa: false,
+    reqs: "FUT dirigido al Decano; copia de la resolución decanal de reserva previa; comprobante de pago; récord académico oficial para reactivación de código.",
+    fundamentacion_ejemplo: "Habiendo concluido el período de reserva previamente autorizado mediante Resolución Decanal, solicito se sirva ordenar mi reanudación de estudios y reactivación de matrícula."
+  },
+  {
+    num: 15,
+    autoridad: "Señor Director de Escuela Profesional de Ingeniería Agroindustrial",
+    nombre: "Rectificación de Matrícula (Inclusión o Retiro)",
+    categoria: "Matrícula y Estudios",
+    dias: "3 días hábiles",
+    costo: "Tasa TUPA vigente",
+    calificacion: "Evaluación Previa por Dirección de Escuela",
+    requiere_empresa: false,
+    reqs: "FUT dirigido al Director de Escuela dentro del plazo de cronograma; ficha de matrícula actual; visto bueno del tutor o consejero de escuela.",
+    fundamentacion_ejemplo: "Dentro del cronograma académico oficial, solicito a su despacho la rectificación de mi matrícula mediante la inclusión/retiro de la(s) asignatura(s) correspondiente(s), contando con el aval del tutor académico."
+  },
+  {
+    num: 16,
+    autoridad: "Señor Decano de la Facultad de Ingeniería",
+    nombre: "Certificados de Estudios y Récord Académico",
+    categoria: "Certificados y Constancias",
+    dias: "7 días hábiles",
+    costo: "Tasa oficial por ciclo",
+    calificacion: "Evaluación Previa con expedición oficial",
+    requiere_empresa: false,
+    reqs: "FUT dirigido al Decano; comprobante de pago en caja UNS o Banco de la Nación; dos fotografías tamaño carné fondo blanco; constancia de no adeudo.",
+    fundamentacion_ejemplo: "Requerir la acreditación oficial de mis calificaciones obtenidas a lo largo de mi carrera, solicito se sirva disponer la expedición del Certificado Oficial de Estudios y Récord Académico."
+  },
+  {
+    num: 17,
+    autoridad: "Señor Decano de la Facultad de Ingeniería",
+    nombre: "Constancia de Tercio Superior / Orden de Mérito",
+    categoria: "Certificados y Constancias",
+    dias: "5 días hábiles",
+    costo: "Tasa TUPA vigente",
+    calificacion: "Aprobación Automática con verificación en sistema",
+    requiere_empresa: false,
+    reqs: "FUT dirigido al Decano; comprobante de tasa TUPA; registro de notas acumulado sin asignaturas desaprobadas.",
+    fundamentacion_ejemplo: "A fin de postular a oportunidades académicas y de prácticas que exigen acreditación de rendimiento, solicito la expedición de la Constancia de Pertenencia al Tercio Superior / Orden de Mérito."
+  },
+  {
+    num: 18,
+    autoridad: "Señor Presidente de la Comisión Permanente de PPP - Agroindustrial",
+    nombre: "Carta de Presentación para Prácticas Preprofesionales",
+    categoria: "Prácticas Preprofesionales",
+    dias: "3 días hábiles",
+    costo: "Tasa de Facultad según TUPA",
+    calificacion: "Evaluación Previa (140 créditos mínimos aprobados)",
+    requiere_empresa: true,
+    reqs: "FUT dirigido al Presidente de Comisión de PPP; récord de notas que acredite 140 créditos aprobados y estar en el 8vo ciclo o superior; razón social y dirección de la empresa receptora; nombre del representante legal.",
+    fundamentacion_ejemplo: "Habiendo alcanzado 140 créditos aprobados del plan curricular de Ingeniería Agroindustrial, solicito se sirva emitir la Carta de Presentación Oficial dirigida a la empresa receptora para formalizar el inicio de mis Prácticas Preprofesionales."
+  },
+  {
+    num: 19,
+    autoridad: "Señor Decano de la Facultad de Ingeniería",
+    nombre: "Expedición de Grado Académico de Bachiller",
+    categoria: "Grados y Títulos",
+    dias: "30 días hábiles",
+    costo: "Tasa de Grado según TUPA",
+    calificacion: "Evaluación Previa por Consejo de Facultad",
+    requiere_empresa: false,
+    reqs: "FUT dirigido al Decano; constancia de egresado (210+ créditos aprobados); constancia de idioma extranjero intermedio; trabajo de investigación aprobado; constancias de no adeudo.",
+    fundamentacion_ejemplo: "Habiendo culminado satisfactoriamente el plan de estudios con más de 210 créditos y sustentado con éxito el Trabajo de Investigación, solicito el otorgamiento del Grado Académico de Bachiller en Ingeniería Agroindustrial."
+  },
+  {
+    num: 20,
+    autoridad: "Señor Decano de la Facultad de Ingeniería",
+    nombre: "Título Profesional de Ingeniero Agroindustrial",
+    categoria: "Grados y Títulos",
+    dias: "45 días hábiles",
+    costo: "Tasa de Titulación según TUPA",
+    calificacion: "Evaluación Previa y Aprobación en Consejo Universitario",
+    requiere_empresa: false,
+    reqs: "FUT dirigido al Decano; diploma original de Bachiller; acta de sustentación de Tesis o modalidad autorizada aprobada; comprobante de pago; constancias de no adeudo.",
+    fundamentacion_ejemplo: "Habiendo aprobado por unanimidad la sustentación de la Tesis Profesional y cumplido con los requisitos de ley, solicito a su despacho se sirva tramitar la expedición de mi Título Profesional de Ingeniero Agroindustrial."
+  }
+];

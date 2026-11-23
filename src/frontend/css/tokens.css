@@ -1,0 +1,36 @@
+:root {
+  --uns-burgundy: #943735;
+  --uns-burgundy-hover: #7f2d2b;
+  --uns-dark-burgundy: #742827;
+  --uns-light-burgundy: #F2DCDB;
+  --uns-subtle: #FAF3F3;
+  --uns-accent-light: #943735;
+  --uns-accent-contrast: #ffffff;
+
+  --surface-page: #f8fafc;
+  --surface-card: rgba(255, 255, 255, 0.88);
+  --surface-card-solid: #ffffff;
+  --surface-glass: rgba(255, 255, 255, 0.72);
+  --border-subtle: rgba(203, 213, 225, 0.7);
+  --border-hover: rgba(148, 55, 53, 0.45);
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -2px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 12px 28px -6px rgba(148, 55, 53, 0.12), 0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  --glow-burgundy: rgba(148, 55, 53, 0.08);
+  --glow-emerald: rgba(16, 185, 129, 0.06);
+}
+
+.dark {
+  --uns-accent-light: #F2DCDB;
+  --uns-accent-contrast: #0f172a;
+
+  --surface-page: #070b14;
+  --surface-card: rgba(15, 23, 42, 0.78);
+  --surface-card-solid: #0f172a;
+  --surface-glass: rgba(15, 23, 42, 0.68);
+  --border-subtle: rgba(51, 65, 85, 0.55);
+  --border-hover: rgba(244, 114, 114, 0.4);
+  --shadow-card: 0 4px 24px -4px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 14px 32px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(148, 55, 53, 0.35);
+  --glow-burgundy: rgba(148, 55, 53, 0.16);
+  --glow-emerald: rgba(16, 185, 129, 0.08);
+}

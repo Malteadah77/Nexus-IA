@@ -1,0 +1,622 @@
+[
+  {
+    "chunk_id": "CHUNK_PPP_001",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO I: DE LOS FINES",
+    "identificador_normativo": "Artículo 1",
+    "titulo": "Definición de Práctica Preprofesional",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO I: DE LOS FINES\nArtículo 1: Definición de Práctica Preprofesional.\nLlámase Práctica Preprofesional a aquella actividad que realizan los alumnos de Pregrado de la Facultad de Ingeniería en un laboratorio, una planta piloto, una planta industrial o cualquier institución que ofrezca condiciones de trabajo dentro de los objetivos de las Escuelas Académico Profesionales que constituyen la Facultad de Ingeniería de la Universidad Nacional del Santa (incluyendo la E.P. de Ingeniería Agroindustrial).\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "definición",
+      "práctica preprofesional",
+      "laboratorio",
+      "planta piloto",
+      "planta industrial",
+      "facultad de ingeniería",
+      "agroindustrial"
+    ],
+    "tokens_estimados": 122.2
+  },
+  {
+    "chunk_id": "CHUNK_PPP_002",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO I: DE LOS FINES",
+    "identificador_normativo": "Artículo 2",
+    "titulo": "Complemento de la Formación Académica",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO I: DE LOS FINES\nArtículo 2: Complemento de la Formación Académica.\nLa práctica Preprofesional es una actividad complementaria a la formación académica, y viene a ser el entrenamiento del alumno en las diferentes áreas ligadas a la ingeniería y su ejercicio profesional.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "formación académica",
+      "entrenamiento",
+      "complementaria",
+      "ejercicio profesional"
+    ],
+    "tokens_estimados": 84.5
+  },
+  {
+    "chunk_id": "CHUNK_PPP_003",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO I: DE LOS FINES",
+    "identificador_normativo": "Artículo 3",
+    "titulo": "Requisito Curricular Obligatorio",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO I: DE LOS FINES\nArtículo 3: Requisito Curricular Obligatorio.\nLas prácticas Preprofesionales forman parte del Plan de Estudios de las respectivas Escuelas Académico Profesionales y es requisito indispensable para la obtención del respectivo título profesional de Ingeniero, según lo determine el reglamento de grados y títulos de la Facultad.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "plan de estudios",
+      "requisito obligatorio",
+      "título profesional",
+      "ingeniero agroindustrial"
+    ],
+    "tokens_estimados": 93.60000000000001
+  },
+  {
+    "chunk_id": "CHUNK_PPP_004",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO I: DE LOS FINES",
+    "identificador_normativo": "Artículo 4",
+    "titulo": "Objetivos y Fines de las Prácticas",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO I: DE LOS FINES\nArtículo 4: Objetivos y Fines de las Prácticas.\nSon fines de las prácticas Preprofesionales: a) Permitir a los estudiantes de Ingeniería ampliar los conocimientos que adquieren durante su formación académica, aplicándolas a situaciones y problemas reales del ejercicio profesional en la industria. b) Profundizar la formación científica, tecnológica y social del Ingeniero mediante la experiencia directa. c) Desarrollar habilidades, criterios de toma de decisiones y actitudes profesionales para un mejor desempeño laboral.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "fines",
+      "objetivos",
+      "formación científica",
+      "tecnológica",
+      "experiencia directa",
+      "habilidades"
+    ],
+    "tokens_estimados": 128.70000000000002
+  },
+  {
+    "chunk_id": "CHUNK_PPP_005",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO I: DE LOS FINES",
+    "identificador_normativo": "Artículo 5",
+    "titulo": "Competencias Adquiridas",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO I: DE LOS FINES\nArtículo 5: Competencias Adquiridas.\nAl terminar las prácticas Preprofesionales, los alumnos de Ingeniería habrán obtenido: a) Conocimiento general del proceso productivo, de servicios, control de calidad, administración y asesoramiento técnico. b) Conocimientos generales de la problemática industrial e institucional en los aspectos productivos y administrativos.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "competencias",
+      "proceso productivo",
+      "control de calidad",
+      "administración",
+      "industria agroalimentaria"
+    ],
+    "tokens_estimados": 93.60000000000001
+  },
+  {
+    "chunk_id": "CHUNK_PPP_006",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO II: DE LA ORGANIZACIÓN",
+    "identificador_normativo": "Artículo 6",
+    "titulo": "Administración de las Prácticas",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO II: DE LA ORGANIZACIÓN\nArtículo 6: Administración de las Prácticas.\nLas prácticas Preprofesionales serán administradas por una Comisión de Prácticas y dirigidas académicamente en coordinación directa con las respectivas Escuelas Académico Profesionales.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "administración",
+      "comisión de prácticas",
+      "escuela académica",
+      "coordinación"
+    ],
+    "tokens_estimados": 71.5
+  },
+  {
+    "chunk_id": "CHUNK_PPP_007",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO II: DE LA ORGANIZACIÓN",
+    "identificador_normativo": "Artículo 7",
+    "titulo": "Dependencia y Rol de la Comisión",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO II: DE LA ORGANIZACIÓN\nArtículo 7: Dependencia y Rol de la Comisión.\nLa Comisión de Prácticas Preprofesionales es un organismo dependiente de la Decanatura de la Facultad de Ingeniería encargado de planificar, organizar, dirigir, coordinar, realizar y evaluar las prácticas Preprofesionales de los alumnos.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "comisión",
+      "decanatura",
+      "planificar",
+      "evaluar",
+      "organizar"
+    ],
+    "tokens_estimados": 87.10000000000001
+  },
+  {
+    "chunk_id": "CHUNK_PPP_008",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO II: DE LA ORGANIZACIÓN",
+    "identificador_normativo": "Artículo 8",
+    "titulo": "Estructura de la Comisión",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO II: DE LA ORGANIZACIÓN\nArtículo 8: Estructura de la Comisión.\nLa Comisión de Prácticas Preprofesionales estará constituida por: a) Un Presidente de la Comisión. b) Miembros: Un docente por cada Escuela Académico Profesional y un alumno representante de la Escuela Profesional correspondiente al 8vo ciclo.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "estructura",
+      "presidente",
+      "representante docente",
+      "representante estudiantil",
+      "8vo ciclo"
+    ],
+    "tokens_estimados": 88.4
+  },
+  {
+    "chunk_id": "CHUNK_PPP_009",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO III: FUNCIONES DE LA COMISIÓN",
+    "identificador_normativo": "Artículo 12",
+    "titulo": "Carta de Presentación y Atribuciones Oficiales",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO III: FUNCIONES DE LA COMISIÓN\nArtículo 12: Carta de Presentación y Atribuciones Oficiales.\nLas funciones de la Comisión de Prácticas Preprofesionales son: a) Cumplir y hacer cumplir el reglamento. b) Planificar, controlar y evaluar el desarrollo de las prácticas. c) Gestionar y adjudicar plazas en instituciones públicas y privadas por orden de mérito. d) Evaluar y calificar los centros de prácticas. e) Mantener informado al Decanato. f) El Presidente de la Comisión y el Decano de la Facultad de Ingeniería son los ÚNICOS encargados de firmar la Carta de Presentación oficial. g) Llevar el control de todos los alumnos que se encuentran practicando o que hayan practicado.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "funciones",
+      "carta de presentación",
+      "firma decano",
+      "firma presidente comisión",
+      "gestión de plazas",
+      "control"
+    ],
+    "tokens_estimados": 169.0
+  },
+  {
+    "chunk_id": "CHUNK_PPP_010",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO IV: DE LAS SEDES DE PRÁCTICAS",
+    "identificador_normativo": "Artículo 13",
+    "titulo": "Centros y Sedes Permitidas",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO IV: DE LAS SEDES DE PRÁCTICAS\nArtículo 13: Centros y Sedes Permitidas.\nLas Prácticas Preprofesionales se realizarán en laboratorios, industrias, plantas agroindustriales, institutos de investigación y demás entidades relacionadas con el perfil del ingeniero, sean estas estatales o privadas.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "sedes",
+      "plantas agroindustriales",
+      "empresas",
+      "laboratorios",
+      "institutos"
+    ],
+    "tokens_estimados": 80.60000000000001
+  },
+  {
+    "chunk_id": "CHUNK_PPP_011",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO IV: DE LAS SEDES DE PRÁCTICAS",
+    "identificador_normativo": "Artículo 14",
+    "titulo": "Gestión Propia de Plazas",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO IV: DE LAS SEDES DE PRÁCTICAS\nArtículo 14: Gestión Propia de Plazas.\nEl propio alumno puede gestionar y conseguir su plaza de práctica preprofesional en una empresa o institución de su interés, debiendo solicitar a la Comisión la expedición de la carta de presentación institucional para formalizar su aceptación.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "plaza propia",
+      "gestión personal",
+      "carta de presentación",
+      "formalización"
+    ],
+    "tokens_estimados": 93.60000000000001
+  },
+  {
+    "chunk_id": "CHUNK_PPP_012",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO IV: DE LAS SEDES DE PRÁCTICAS",
+    "identificador_normativo": "Artículo 15",
+    "titulo": "Requisitos para Iniciar las Prácticas Preprofesionales",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO IV: DE LAS SEDES DE PRÁCTICAS\nArtículo 15: Requisitos para Iniciar las Prácticas Preprofesionales.\nLas Prácticas Preprofesionales deben realizarse obligatoriamente por los alumnos a partir del 8vo ciclo (octavo ciclo) o 4to año concluido, habiendo acumulado el mínimo de créditos aprobados correspondiente (al menos 140 créditos según plan curricular), o por egresados que no hayan completado sus prácticas.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "requisitos",
+      "8vo ciclo",
+      "octavo ciclo",
+      "4to año",
+      "140 creditos",
+      "creditos minimos",
+      "egresados"
+    ],
+    "tokens_estimados": 105.3
+  },
+  {
+    "chunk_id": "CHUNK_PPP_013",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO IV: DE LAS SEDES DE PRÁCTICAS",
+    "identificador_normativo": "Artículo 16",
+    "titulo": "Duración y Horas Reglamentarias",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO IV: DE LAS SEDES DE PRÁCTICAS\nArtículo 16: Duración y Horas Reglamentarias.\nLa duración total de las Prácticas Preprofesionales no será menor a 360 horas acumuladas (o el equivalente reglamentario fijado por la escuela profesional en períodos mínimos de 3 meses de entrenamiento continuo).\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "duración",
+      "horas mínimas",
+      "360 horas",
+      "3 meses",
+      "tiempo de prácticas"
+    ],
+    "tokens_estimados": 87.10000000000001
+  },
+  {
+    "chunk_id": "CHUNK_PPP_014",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO V: DE LOS PRACTICANTES",
+    "identificador_normativo": "Artículo 18",
+    "titulo": "Obligaciones del Practicante y Presentación del Informe",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO V: DE LOS PRACTICANTES\nArtículo 18: Obligaciones del Practicante y Presentación del Informe.\nSon obligaciones de los practicantes: a) Cumplir con todas las disposiciones del reglamento y normas internas del centro de prácticas. b) Asistir con puntualidad y alta responsabilidad. c) Informar inmediatamente a la Comisión de cualquier inconveniente. d) Concluida la práctica, el alumno presentará un Informe Detallado del desarrollo de la Práctica Preprofesional en un plazo no mayor de 30 días calendario de culminada la misma, adjuntando fotocopia legalizada del certificado o constancia emitida por la empresa. e) Sustentar el informe de prácticas ante el jurado calificador designado por la Comisión.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "obligaciones",
+      "informe final",
+      "plazo de 30 dias",
+      "certificado de empresa",
+      "sustentación",
+      "jurado"
+    ],
+    "tokens_estimados": 163.8
+  },
+  {
+    "chunk_id": "CHUNK_PPP_015",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO V: DE LOS PRACTICANTES",
+    "identificador_normativo": "Artículo 19",
+    "titulo": "Derechos del Practicante",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO V: DE LOS PRACTICANTES\nArtículo 19: Derechos del Practicante.\nSon derechos del alumno practicante: a) Complementar su formación en un centro calificado. b) Recibir una constancia o certificado oficial otorgado por la empresa donde practicó. c) Recibir la asesoría de un docente de la Facultad de Ingeniería durante el desarrollo de la práctica y su informe.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "derechos",
+      "asesoría docente",
+      "constancia de empresa",
+      "calificación"
+    ],
+    "tokens_estimados": 102.7
+  },
+  {
+    "chunk_id": "CHUNK_PPP_016",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO VI: DE LAS SANCIONES",
+    "identificador_normativo": "Artículo 21",
+    "titulo": "Tipos de Sanciones",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO VI: DE LAS SANCIONES\nArtículo 21: Tipos de Sanciones.\nEl alumno que incumpla con el presente reglamento se hará acreedor según la gravedad a: a) Amonestación escrita. b) Cambio de sede de prácticas. c) Inhabilitación de realizar prácticas por un periodo determinado.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "sanciones",
+      "amonestación",
+      "inhabilitación",
+      "incumplimiento"
+    ],
+    "tokens_estimados": 84.5
+  },
+  {
+    "chunk_id": "CHUNK_PPP_017",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO VI: DE LAS SANCIONES",
+    "identificador_normativo": "Artículo 23",
+    "titulo": "Abandono Injustificado",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO VI: DE LAS SANCIONES\nArtículo 23: Abandono Injustificado.\nSi el practicante abandona sus prácticas preprofesionales sin motivo justificado y sin aprobación previa de la Comisión, quedará inhabilitado para realizar prácticas por al menos un (1) año académico.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "abandono",
+      "injustificado",
+      "inhabilitación un año",
+      "sanción"
+    ],
+    "tokens_estimados": 78.0
+  },
+  {
+    "chunk_id": "CHUNK_PPP_018",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO VI: DE LAS SANCIONES",
+    "identificador_normativo": "Artículo 24",
+    "titulo": "Incumplimiento de Plazo de Informe",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO VI: DE LAS SANCIONES\nArtículo 24: Incumplimiento de Plazo de Informe.\nEl practicante que no presente su informe final en el plazo máximo de 30 días previsto en el Art. 18 perderá la validez de dichas prácticas, teniendo que realizarlas nuevamente.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "plazo vencido",
+      "perdida de validez",
+      "30 dias",
+      "repetir practicas"
+    ],
+    "tokens_estimados": 83.2
+  },
+  {
+    "chunk_id": "CHUNK_PPP_019",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Reglamento de Prácticas Preprofesionales de la Facultad de Ingeniería (UNS)",
+    "tipo_documento": "Reglamento_Normativo",
+    "seccion": "CAPÍTULO VII: DISPOSICIONES FINALES",
+    "identificador_normativo": "Artículo 32",
+    "titulo": "Ámbito de Aplicación Institucional",
+    "contenido": "REGLAMENTO DE PRÁCTICAS PREPROFESIONALES (FACULTAD DE INGENIERÍA - UNS)\nCAPÍTULO VII: DISPOSICIONES FINALES\nArtículo 32: Ámbito de Aplicación Institucional.\nEl cumplimiento del presente reglamento es obligatorio para todos los alumnos de las Escuelas Académico Profesionales de la Facultad de Ingeniería: Ingeniería Agroindustrial, Ingeniería en Energía, Ingeniería Civil e Ingeniería de Sistemas e Informática.\nAprobado por Resolución Rectoral N.° 026-92-UNS. Aplicable a la E.P. de Ingeniería Agroindustrial.",
+    "palabras_clave": [
+      "obligatoriedad",
+      "ingeniería agroindustrial",
+      "facultad de ingeniería",
+      "resolución rectoral 026-92-UNS"
+    ],
+    "tokens_estimados": 85.8
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_020",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Secretaría General (SG)",
+    "identificador_normativo": "Procedimiento TUPA N.° 1",
+    "titulo": "Constancia de Grado Académico y/o Título Profesional",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 1: Constancia de Grado Académico y/o Título Profesional\nDependencia Encargada: Secretaría General (SG)\nRequisitos Oficiales Exigidos:\n  • 1. Formato Único de Trámite (FUT) dirigido al Secretario General.\n  • 2. Realizar el pago por derecho de trámite en el Banco de la Nación o caja UNS.\n  • 3. Copia simple del DNI vigente.\nCosto / Tasa: Según tasa TUPA vigente (Banco de la Nación)\nPlazo Máximo de Resolución: 5 días hábiles.\nTipo de Calificación: Aprobación Automática.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "constancia de grado",
+      "titulo profesional",
+      "secretaria general",
+      "fut"
+    ],
+    "tokens_estimados": 123.5
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_021",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Dirección de Admisión (DA)",
+    "identificador_normativo": "Procedimiento TUPA N.° 9",
+    "titulo": "Constancia de Ingreso a la Universidad",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 9: Constancia de Ingreso a la Universidad\nDependencia Encargada: Dirección de Admisión (DA)\nRequisitos Oficiales Exigidos:\n  • 1. Formato Único de Trámite (FUT) dirigido al Director de Admisión.\n  • 2. Recibo de pago por derecho de trámite en Banco de la Nación o caja UNS.\n  • 3. Copia simple de DNI.\nCosto / Tasa: Según tasa TUPA vigente\nPlazo Máximo de Resolución: 3 días hábiles.\nTipo de Calificación: Aprobación Automática.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "constancia de ingreso",
+      "admisión",
+      "ingresante",
+      "fut"
+    ],
+    "tokens_estimados": 117.0
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_022",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "identificador_normativo": "Procedimiento TUPA N.° 11",
+    "titulo": "Matrícula Regular por Semestre Académico",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 11: Matrícula Regular por Semestre Académico\nDependencia Encargada: Facultad de Ingeniería / E.P. Ingeniería Agroindustrial\nRequisitos Oficiales Exigidos:\n  • 1. Haber aprobado los prerrequisitos curriculares del plan de estudios de Ingeniería Agroindustrial.\n  • 2. No tener deudas académicas ni administrativas con la universidad.\n  • 3. Registro en el sistema informático institucional de matrícula dentro de las fechas fijadas en el calendario académico.\nCosto / Tasa: Gratuito para estudiantes regulares dentro del plazo oficial\nPlazo Máximo de Resolución: 1 días hábiles.\nTipo de Calificación: Aprobación Automática.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "matricula regular",
+      "semestre academico",
+      "prerrequisitos",
+      "agroindustrial"
+    ],
+    "tokens_estimados": 136.5
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_023",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "identificador_normativo": "Procedimiento TUPA N.° 12",
+    "titulo": "Matrícula Extemporánea",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 12: Matrícula Extemporánea\nDependencia Encargada: Facultad de Ingeniería / E.P. Ingeniería Agroindustrial\nRequisitos Oficiales Exigidos:\n  • 1. Solicitud mediante FUT dirigido al Decano de la Facultad de Ingeniería justificando el motivo extemporáneo.\n  • 2. Comprobante de pago por derecho de matrícula extemporánea en caja UNS o Banco de la Nación.\n  • 3. Récord académico que verifique el cumplimiento de prerrequisitos.\nCosto / Tasa: Tasa por extemporaneidad según TUPA\nPlazo Máximo de Resolución: 3 días hábiles.\nTipo de Calificación: Evaluación Previa con Silencio Negativo.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "matricula extemporanea",
+      "fuera de plazo",
+      "decanato",
+      "fut"
+    ],
+    "tokens_estimados": 133.9
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_024",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "identificador_normativo": "Procedimiento TUPA N.° 13",
+    "titulo": "Reserva de Matrícula",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 13: Reserva de Matrícula\nDependencia Encargada: Facultad de Ingeniería / E.P. Ingeniería Agroindustrial\nRequisitos Oficiales Exigidos:\n  • 1. Solicitud mediante FUT dirigido al Decano de la Facultad de Ingeniería.\n  • 2. Documento sustentatorio que acredite la causal (salud, motivos laborales, económicos o personales debidamente acreditados).\n  • 3. Comprobante de pago por derecho de trámite.\n  • 4. Constancia de no adeudo a la biblioteca ni a los laboratorios de la escuela.\nCosto / Tasa: Según tasa TUPA vigente\nPlazo Máximo de Resolución: 7 días hábiles.\nTipo de Calificación: Evaluación Previa sujeta a Resolución Decanal.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "reserva de matricula",
+      "dejar de estudiar",
+      "salud",
+      "justificacion",
+      "resolucion decanal"
+    ],
+    "tokens_estimados": 146.9
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_025",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "identificador_normativo": "Procedimiento TUPA N.° 14",
+    "titulo": "Reanudación de Estudios",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 14: Reanudación de Estudios\nDependencia Encargada: Facultad de Ingeniería / E.P. Ingeniería Agroindustrial\nRequisitos Oficiales Exigidos:\n  • 1. Solicitud mediante FUT dirigido al Decano de la Facultad de Ingeniería solicitando el reingreso.\n  • 2. Copia de la resolución decanal que autorizó la reserva de matrícula o cese temporal.\n  • 3. Comprobante de pago por derecho de reanudación.\n  • 4. Récord de notas para actualización curricular en la escuela.\nCosto / Tasa: Según tasa TUPA vigente\nPlazo Máximo de Resolución: 5 días hábiles.\nTipo de Calificación: Evaluación Previa con emisión de Resolución.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "reanudacion de estudios",
+      "reingreso",
+      "retomar carrera",
+      "fut"
+    ],
+    "tokens_estimados": 144.3
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_026",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "identificador_normativo": "Procedimiento TUPA N.° 15",
+    "titulo": "Rectificación de Matrícula (Inclusión o Retiro de Cursos)",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 15: Rectificación de Matrícula (Inclusión o Retiro de Cursos)\nDependencia Encargada: Facultad de Ingeniería / E.P. Ingeniería Agroindustrial\nRequisitos Oficiales Exigidos:\n  • 1. Solicitud vía FUT dirigida al Director de la Escuela Profesional de Ingeniería Agroindustrial dentro del plazo del calendario académico.\n  • 2. Ficha de matrícula actual.\n  • 3. Comprobante de pago de la tasa correspondiente si supera los plazos regulares.\n  • 4. Visto bueno del docente consejero o tutor académico.\nCosto / Tasa: Según tasa TUPA vigente\nPlazo Máximo de Resolución: 3 días hábiles.\nTipo de Calificación: Evaluación Previa por Dirección de Escuela.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "rectificacion de matricula",
+      "retiro de curso",
+      "inclusion de curso",
+      "tutor"
+    ],
+    "tokens_estimados": 149.5
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_027",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "identificador_normativo": "Procedimiento TUPA N.° 16",
+    "titulo": "Certificados de Estudios y Récord Académico",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 16: Certificados de Estudios y Récord Académico\nDependencia Encargada: Facultad de Ingeniería / E.P. Ingeniería Agroindustrial\nRequisitos Oficiales Exigidos:\n  • 1. Formato Único de Trámite (FUT) dirigido al Decano de la Facultad.\n  • 2. Comprobante de pago por concepto de Certificado de Estudios en caja UNS o Banco de la Nación.\n  • 3. Dos (02) fotografías tamaño carné a color con fondo blanco.\n  • 4. Constancia de no adeudo emitida por biblioteca central y laboratorios.\nCosto / Tasa: Tasa por ciclo o certificado oficial según TUPA\nPlazo Máximo de Resolución: 7 días hábiles.\nTipo de Calificación: Evaluación Previa y expedición con firma de Decano.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "certificado de estudios",
+      "record academico",
+      "notas oficiales",
+      "fut",
+      "fotografias"
+    ],
+    "tokens_estimados": 161.20000000000002
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_028",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / E.P. Ingeniería Agroindustrial",
+    "identificador_normativo": "Procedimiento TUPA N.° 17",
+    "titulo": "Constancias Académicas (Orden de Mérito, Tercio Superior, Egresado)",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 17: Constancias Académicas (Orden de Mérito, Tercio Superior, Egresado)\nDependencia Encargada: Facultad de Ingeniería / E.P. Ingeniería Agroindustrial\nRequisitos Oficiales Exigidos:\n  • 1. FUT dirigido al Decano de la Facultad de Ingeniería especificando el tipo de constancia requerida.\n  • 2. Comprobante de pago por derecho de constancia.\n  • 3. Para constancia de egresado: Récord académico con los 210+ créditos concluidos del plan curricular.\nCosto / Tasa: Según tasa TUPA vigente\nPlazo Máximo de Resolución: 5 días hábiles.\nTipo de Calificación: Aprobación Automática con verificación en sistema.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "constancia de egresado",
+      "orden de merito",
+      "tercio superior",
+      "promedio ponderado"
+    ],
+    "tokens_estimados": 137.8
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_029",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / Comisión de Prácticas Preprofesionales",
+    "identificador_normativo": "Procedimiento TUPA N.° 18",
+    "titulo": "Carta de Presentación para Prácticas Preprofesionales (PPP)",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 18: Carta de Presentación para Prácticas Preprofesionales (PPP)\nDependencia Encargada: Facultad de Ingeniería / Comisión de Prácticas Preprofesionales\nRequisitos Oficiales Exigidos:\n  • 1. FUT dirigido al Presidente de la Comisión de Prácticas Preprofesionales de la Facultad de Ingeniería.\n  • 2. Récord académico que verifique como mínimo haber concluido el 8vo ciclo o contar con 140 créditos aprobados en Ingeniería Agroindustrial.\n  • 3. Datos de la empresa receptora: Razón social, RUC, dirección, área de prácticas y nombre del representante o jefe directo.\n  • 4. Comprobante de pago por derecho de trámite de carta de presentación.\nCosto / Tasa: Según tasa fijada por Facultad de Ingeniería\nPlazo Máximo de Resolución: 3 días hábiles.\nTipo de Calificación: Aprobación sujeta a verificación de requisitos por Comisión.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "carta de presentacion",
+      "practicas preprofesionales",
+      "140 creditos",
+      "empresa",
+      "comision ppp"
+    ],
+    "tokens_estimados": 184.6
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_030",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / Decanato",
+    "identificador_normativo": "Procedimiento TUPA N.° 19",
+    "titulo": "Grado Académico de Bachiller en Ingeniería Agroindustrial",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 19: Grado Académico de Bachiller en Ingeniería Agroindustrial\nDependencia Encargada: Facultad de Ingeniería / Decanato\nRequisitos Oficiales Exigidos:\n  • 1. Carpeta con solicitud vía FUT dirigida al Decano de la Facultad de Ingeniería.\n  • 2. Certificado de estudios original de los 10 ciclos concluidos.\n  • 3. Constancia de egresado expedida por la Facultad.\n  • 4. Aprobación y sustentación de un Trabajo de Investigación o Trabajo de Bachillerato según Ley Universitaria 30220.\n  • 5. Constancia de conocimiento de idioma extranjero en nivel intermedio o básico según reglamento.\n  • 6. Constancia de no adeudo institucional (biblioteca, laboratorios, bienestar).\n  • 7. Cuatro (04) fotografías tamaño pasaporte en traje formal y fondo blanco.\n  • 8. Recibo de pago por derecho de Grado de Bachiller según TUPA.\nCosto / Tasa: Según tasa TUPA para Grado de Bachiller\nPlazo Máximo de Resolución: 30 días hábiles.\nTipo de Calificación: Evaluación por Comisión de Grados y aprobación en Consejo de Facultad.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "bachiller",
+      "grado academico",
+      "trabajo de investigacion",
+      "idioma extranjero",
+      "consejo de facultad"
+    ],
+    "tokens_estimados": 224.9
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_031",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / Decanato",
+    "identificador_normativo": "Procedimiento TUPA N.° 20",
+    "titulo": "Título Profesional de Ingeniero Agroindustrial",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 20: Título Profesional de Ingeniero Agroindustrial\nDependencia Encargada: Facultad de Ingeniería / Decanato\nRequisitos Oficiales Exigidos:\n  • 1. Carpeta con FUT dirigido al Decano de la Facultad de Ingeniería.\n  • 2. Copia autenticada del Grado Académico de Bachiller en Ingeniería Agroindustrial.\n  • 3. Aprobación de Tesis de Grado o Trabajo de Suficiencia Profesional.\n  • 4. Acta de sustentación y defensa pública aprobatoria del jurado evaluador.\n  • 5. Constancia de Prácticas Preprofesionales concluidas y aprobadas (mínimo 360 horas).\n  • 6. Comprobante de pago por derecho de Título Profesional.\n  • 7. Fotografías tamaño pasaporte y constancias de no adeudo actualizadas.\nCosto / Tasa: Según tasa TUPA para Título Profesional\nPlazo Máximo de Resolución: 45 días hábiles.\nTipo de Calificación: Aprobación en Consejo de Facultad y ratificación por Consejo Universitario.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "titulo profesional",
+      "ingeniero agroindustrial",
+      "tesis",
+      "sustentacion",
+      "consejo universitario"
+    ],
+    "tokens_estimados": 191.1
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_032",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / Escuela de Agroindustrial",
+    "identificador_normativo": "Procedimiento TUPA N.° 23",
+    "titulo": "Nombramiento de Asesor para Trabajo de Investigación / Tesis",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 23: Nombramiento de Asesor para Trabajo de Investigación / Tesis\nDependencia Encargada: Facultad de Ingeniería / Escuela de Agroindustrial\nRequisitos Oficiales Exigidos:\n  • 1. Solicitud vía FUT dirigida al Director de la Escuela Profesional de Ingeniería Agroindustrial.\n  • 2. Plan o perfil del proyecto de tesis en formato digital y físico.\n  • 3. Carta de aceptación del docente propuesto como asesor (docente ordinario o contratado calificado).\n  • 4. Récord de notas o constancia de egresado.\nCosto / Tasa: Gratuito / Tasa administrativa menor\nPlazo Máximo de Resolución: 10 días hábiles.\nTipo de Calificación: Aprobación por Consejo de Facultad.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "nombramiento de asesor",
+      "tesis",
+      "plan de tesis",
+      "investigacion formativa"
+    ],
+    "tokens_estimados": 153.4
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_033",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / Escuela de Agroindustrial",
+    "identificador_normativo": "Procedimiento TUPA N.° 24",
+    "titulo": "Nombramiento de Jurado Evaluador de Proyecto de Tesis",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 24: Nombramiento de Jurado Evaluador de Proyecto de Tesis\nDependencia Encargada: Facultad de Ingeniería / Escuela de Agroindustrial\nRequisitos Oficiales Exigidos:\n  • 1. FUT dirigido al Director de Escuela adjuntando informe favorable del asesor.\n  • 2. Tres (03) ejemplares del proyecto de investigación o tesis estructurado según líneas de investigación agroindustriales.\n  • 3. Comprobante de pago por derecho de revisión de proyecto de tesis.\nCosto / Tasa: Según tasa TUPA vigente\nPlazo Máximo de Resolución: 15 días hábiles.\nTipo de Calificación: Evaluación por Dirección de Escuela y designación de tres docentes evaluadores.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "jurado evaluador",
+      "proyecto de tesis",
+      "tres docentes",
+      "dictamen"
+    ],
+    "tokens_estimados": 145.6
+  },
+  {
+    "chunk_id": "CHUNK_TUPA_034",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Texto Único de Procedimientos Administrativos - TUPA 2022 (UNS)",
+    "tipo_documento": "TUPA_Procedimiento_Administrativo",
+    "seccion": "Facultad de Ingeniería / Escuela de Agroindustrial",
+    "identificador_normativo": "Procedimiento TUPA N.° 30",
+    "titulo": "Convalidación y Homologación de Asignaturas",
+    "contenido": "TEXTO ÚNICO DE PROCEDIMIENTOS ADMINISTRATIVOS (TUPA UNS 2022)\nProcedimiento N.° 30: Convalidación y Homologación de Asignaturas\nDependencia Encargada: Facultad de Ingeniería / Escuela de Agroindustrial\nRequisitos Oficiales Exigidos:\n  • 1. FUT dirigido al Decano de la Facultad de Ingeniería dentro de las fechas de calendario académico.\n  • 2. Certificados oficiales de estudios de la universidad de origen (si es traslado externo) o récord académico (si es traslado interno).\n  • 3. Sílabos visados y autenticados de cada asignatura aprobada en la universidad de origen.\n  • 4. Comprobante de pago por derecho de convalidación por asignatura según TUPA.\nCosto / Tasa: Tasa por curso convalidado según TUPA\nPlazo Máximo de Resolución: 20 días hábiles.\nTipo de Calificación: Evaluación técnica por Comisión Curricular de Agroindustrial.\nDocumento Base de Tramitación: Formato Único de Trámite (FUT UNS).",
+    "palabras_clave": [
+      "convalidacion",
+      "homologacion",
+      "silabos visados",
+      "traslado",
+      "cursos"
+    ],
+    "tokens_estimados": 171.6
+  },
+  {
+    "chunk_id": "CHUNK_FUT_035",
+    "carrera": "Ingeniería Agroindustrial",
+    "fuente": "Formato Único de Trámite Institucional (FUT 2019 - UNS)",
+    "tipo_documento": "Formato_Administrativo",
+    "seccion": "Estructura y Guía de Llenado",
+    "identificador_normativo": "FUT Modelo 2019",
+    "titulo": "Estructura Oficial y Reglas de Llenado del FUT",
+    "contenido": "GUÍA Y ESQUEMA DEL FORMATO ÚNICO DE TRÁMITE INSTITUCIONAL (FUT UNS)\nEl Formato Único de Trámite (FUT) es el instrumento formal estandarizado mediante el cual los estudiantes de Ingeniería Agroindustrial solicitan trámites académicos y administrativos ante la Decanatura de Ingeniería, Dirección de Escuela o Secretaría General.\nEstructura obligatoria de datos:\n1. Destinatario: Autoridad competente (Director de Escuela de Agroindustrial, Decano de Ingeniería o Rector).\n2. Datos de filiación: Nombres, Código de matrícula de 10 dígitos, DNI, Escuela de Agroindustrial, celular y dirección.\n3. Petición y Fundamentación: Texto claro explicando qué se solicita y el sustento normativo.\n4. Casilla de Trámite: Marcación de la casilla correspondiente entre las 35 opciones oficiales o marcar OTROS.\n5. Lugar y Fecha: Nuevo Chimbote, con firma manuscrita o digital del interesado.",
+    "palabras_clave": [
+      "fut",
+      "formato unico de tramite",
+      "llenado",
+      "datos personales",
+      "codigo matricula",
+      "firma"
+    ],
+    "tokens_estimados": 163.8
+  }
+]

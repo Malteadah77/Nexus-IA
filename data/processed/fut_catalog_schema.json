@@ -1,0 +1,148 @@
+{
+  "codigo_documento": "FUT-UNS-2019",
+  "denominacion": "Formato Único de Trámite Institucional (FUT)",
+  "institucion": "Universidad Nacional del Santa",
+  "licenciamiento": "Universidad Licenciada por SUNEDU",
+  "campos_formulario": {
+    "destinatario": {
+      "titulo": "Señor(a) (Dr., Mg., Ing., Lic.)",
+      "cargo": "Director de Escuela / Decano de Facultad / Rector / Secretario General"
+    },
+    "datos_solicitante": [
+      {
+        "campo": "nombres_apellidos",
+        "tipo": "texto",
+        "requerido": true,
+        "descripcion": "Apellidos y nombres completos del estudiante"
+      },
+      {
+        "campo": "facultad",
+        "tipo": "texto",
+        "requerido": true,
+        "valor_default": "Facultad de Ingeniería"
+      },
+      {
+        "campo": "escuela_profesional",
+        "tipo": "texto",
+        "requerido": true,
+        "valor_default": "Ingeniería Agroindustrial"
+      },
+      {
+        "campo": "codigo_matricula",
+        "tipo": "numerico_string",
+        "requerido": true,
+        "longitud": 10,
+        "descripcion": "Código de estudiante UNS"
+      },
+      {
+        "campo": "dni",
+        "tipo": "numerico_string",
+        "requerido": true,
+        "longitud": 8
+      },
+      {
+        "campo": "telefono_celular",
+        "tipo": "string",
+        "requerido": true
+      },
+      {
+        "campo": "direccion",
+        "tipo": "texto",
+        "requerido": true
+      }
+    ],
+    "peticion": {
+      "fundamento_solicitud": {
+        "tipo": "texto_largo",
+        "requerido": true,
+        "descripcion": "Exposición clara del motivo y sustento de la petición"
+      },
+      "documentos_adjuntos": {
+        "tipo": "lista_strings",
+        "requerido": false,
+        "descripcion": "Requisitos exigidos por el TUPA adjuntados al trámite"
+      }
+    },
+    "declaracion_jurada": {
+      "texto": "Para lo cual adjunto al presente los requisitos exigidos por el TUPA de la Universidad Nacional del Santa.",
+      "lugar": "Nuevo Chimbote",
+      "firma_requerida": true
+    }
+  },
+  "catalogo_tramites_oficiales": [
+    {
+      "categoria": "Trámites de Matrícula y Estudios",
+      "items": [
+        "Reserva de matrícula",
+        "Reanudación de estudios",
+        "Matrícula extemporánea",
+        "Matrícula especial (examen de suficiencia)",
+        "Rectificación de matrícula",
+        "Convalidación u homologación de cursos",
+        "Cursos de nivelación y avance académico",
+        "Programa de nivelación y afianzamiento",
+        "Record académico",
+        "Fotocopia de certificado de estudios",
+        "Certificados de estudios y/o notas",
+        "Certificados por nivel",
+        "Constancia de notas",
+        "Constancia de matrícula",
+        "Constancia de ingreso (especificar modalidad en OTROS)",
+        "Duplicado de constancia de ingreso",
+        "Examen de aplazados",
+        "Examen de suficiencia profesional",
+        "Examen de ubicación",
+        "Examen extemporáneo y/o exposición"
+      ]
+    },
+    {
+      "categoria": "Prácticas Preprofesionales (PPP)",
+      "items": [
+        "Constancia de prácticas preprofesionales",
+        "Carta de presentación para Prácticas Preprofesionales (marcar OTROS)"
+      ]
+    },
+    {
+      "categoria": "Grados y Títulos",
+      "items": [
+        "Constancia de egresado",
+        "Constancia de expedito",
+        "Constancia de Grados y Títulos Profesionales",
+        "Nombramiento de Asesor del Proyecto de Trabajo de Investigación (Tesis)",
+        "Nombramiento de Jurado evaluador del Proyecto de Trabajo de Investigación (Tesis)",
+        "Sustentación de Tesis",
+        "Constancia de aprobación de Tesis",
+        "Entrega de Grado o Título por mesa de partes",
+        "Examen de experiencia profesional"
+      ]
+    },
+    {
+      "categoria": "Constancias Administrativas y de No Adeudo",
+      "items": [
+        "Constancia de conducta",
+        "Constancia de no adeudo de asignatura",
+        "Constancia de no adeudos a la UNS",
+        "Constancia de no estar sometido a medidas disciplinarias",
+        "Constancia de horas teóricas - prácticas",
+        "Constancia de orden de mérito",
+        "Constancia de tercio superior",
+        "Constancia de promedio ponderado",
+        "Rectificación de nombre(s) y/o apellido(s)"
+      ]
+    },
+    {
+      "categoria": "Servicios de Bienestar y Carnés",
+      "items": [
+        "Duplicado de carné universitario",
+        "Duplicado de carné único de biblioteca",
+        "Duplicado de carné de postulante",
+        "Servicio de comedor universitario",
+        "Servicio de auto seguro estudiantil",
+        "Servicio de bolsa de trabajo",
+        "Traslado al CEE - Trámite administrativo",
+        "Acceso a la información que posee o produce la UNS",
+        "OTROS"
+      ]
+    }
+  ]
+}
