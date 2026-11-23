@@ -66,3 +66,4 @@ Las decisiones formales se mantienen en [`docs/adr/`](docs/adr/):
 * **[ADR-005](docs/adr/ADR-005-frontend-es6-modular-vs-nextjs.md):** Adopción de Frontend Modular HTML5/CSS3 (Tailwind) + JavaScript ES6 nativo en lugar de Next.js/Shadcn UI.
 * **[ADR-006](docs/adr/ADR-006-fuente-unica-catalogo-tupa.md):** Fuente Única de Verdad (SSOT) del Catálogo TUPA 2022 (`data/processed/tupa_2022_procedimientos.json`) para Chat RAG, Backend y Frontend.
 * **[ADR-007](docs/adr/ADR-007-repositorio-unificado-git-seguridad.md):** Unificación del repositorio técnico (`src/`, `data/`, `docs/`, `archive/`), eliminación de `sys.path` hacks y control Git con `.gitignore` estricto.
+* **[ADR-008](docs/adr/ADR-008-metodologia-estimacion-afinidad-y-trazabilidad.md):** Adopción formal de Estimación por Afinidad (`S=3 SP/10 h`, `M=5 SP/16 h`, `L=8 SP/24 h`, `XL=13 SP/40 h`), referencia SBOK® 4.ª ed. (2022) y trazabilidad exacta entre EDT, Cronograma y Burndown Charts.

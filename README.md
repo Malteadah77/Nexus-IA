@@ -41,7 +41,7 @@ Proyecto/
 │   └── runtime/                     # Almacenes locales en tiempo de ejecución
 └── docs/
     ├── MANUAL_DE_USO.md             # Manual oficial de operación del sistema
-    └── adr/                         # Architectural Decision Records (ADR-001 a ADR-007)
+    └── adr/                         # Architectural Decision Records (ADR-001 a ADR-008)
 ```
 > *Nota:* Las entregas académicas Word/Excel/PDF (`docs/entregas_academicas/`), PDFs originales pesados (`data/raw/`), respaldos (`_backup_originales/`) y prototipos históricos (`archive/`) se mantienen únicamente en local mediante `.gitignore` para mantener el repositorio ligero y enfocado en el código fuente.
 
