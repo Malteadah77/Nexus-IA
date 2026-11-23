@@ -13,7 +13,11 @@ GEMINI_GENERATION_MODELS = [
     "gemini-3.5-flash",
     "gemini-3.8-flash",
 ]
-GEMINI_GEN_CONFIG = {"temperature": 0.2, "max_output_tokens": 550}
+GEMINI_GEN_CONFIG = {
+    "temperature": 0.2,
+    "max_output_tokens": 1024,
+    "thinking_config": {"thinking_budget": 0},
+}
 
 SYSTEM_PROMPT = """Eres NEXUS IA, el asistente virtual institucional oficial de la Escuela Profesional de Ingeniería Agroindustrial de la Universidad Nacional del Santa (UNS).
 Tu objetivo es ser un orientador empático, inteligente y útil para los estudiantes en su vida académica, reglamentos universitarios y trámites administrativos.
