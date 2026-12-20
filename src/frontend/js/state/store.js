@@ -96,14 +96,57 @@ export function persistUser() {
   localStorage.setItem('nexus_user', JSON.stringify(state.user));
 }
 
+export function resetSessionScopedState() {
+  if (state.lastGeneratedPdfUrl && typeof state.lastGeneratedPdfUrl === 'string' && state.lastGeneratedPdfUrl.startsWith('blob:')) {
+    try {
+      URL.revokeObjectURL(state.lastGeneratedPdfUrl);
+    } catch {
+      // Ignore revoke errors
+    }
+  }
+  state.messages = [
+    {
+      ...WELCOME_MESSAGE,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+    }
+  ];
+  state.isChatLoading = false;
+  state.rateLimitUntil = 0;
+  localStorage.removeItem('nexus_rate_limit_until');
+  state.wizardStep = 1;
+  state.futCustomJustif = '';
+  state.lastGeneratedPdfUrl = null;
+  state.lastExpId = null;
+  state.expedientes = [];
+  localStorage.removeItem('nexus_expedientes');
+  state.previewChunks = [];
+  state.adminAnalyticsCache = null;
+  state.adminSubTab = 'knowledge';
+}
+
 export function setAuthSession(token, rawProfile) {
+  const prevId = state.user?.id || null;
+  const prevEmail = (state.user?.email || '').trim().toLowerCase();
+
   if (token) {
     state.authToken = token;
     localStorage.setItem('nexus_token', token);
   }
   state.isAuthenticated = Boolean(state.authToken);
   if (rawProfile) {
-    state.user = normalizeUserProfile(rawProfile);
+    const nextUser = normalizeUserProfile(rawProfile);
+    const nextId = nextUser.id || null;
+    const nextEmail = (nextUser.email || '').trim().toLowerCase();
+    const isDifferentUser =
+      (prevId && nextId && String(prevId) !== String(nextId)) ||
+      (prevEmail && nextEmail && prevEmail !== nextEmail) ||
+      (!prevId && !prevEmail && (nextId || nextEmail));
+
+    if (isDifferentUser) {
+      resetSessionScopedState();
+    }
+
+    state.user = nextUser;
     persistUser();
   }
   state.tutorMode = state.user.rol === 'docente_tutor';
@@ -118,6 +161,7 @@ export function clearAuthSession() {
   state.authModalTab = 'login';
   localStorage.removeItem('nexus_token');
   localStorage.removeItem('nexus_user');
+  resetSessionScopedState();
 }
 
 export function persistExpedientes() {
