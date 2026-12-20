@@ -17,7 +17,7 @@ from app.rag.vector_ingest import run_ingestion
 
 def test_rag_suite():
     print("==================================================================")
-    print("   SUITE DE PRUEBAS DEL MOTOR RAG v2.1 - NEXUS IA (SSOT + HU19)   ")
+    print("   SUITE DE PRUEBAS DEL MOTOR RAG v3.0 - NEXUS IA (SSOT + HU19)   ")
     print("==================================================================")
 
     embedder = EmbeddingsService()

@@ -1,7 +1,7 @@
 @echo off
-title Nexus IA v2.1 - Sistema Institucional E.P. Ingenieria Agroindustrial (UNS)
+title Nexus IA v3.0 - Sistema Institucional E.P. Ingenieria Agroindustrial (UNS)
 echo =========================================================================
-echo       NEXUS IA v2.1: SISTEMA INSTITUCIONAL CON CHATBOT RAG (UNS)
+echo       NEXUS IA v3.0: SISTEMA INSTITUCIONAL CON CHATBOT RAG (UNS)
 echo          Escuela Profesional de Ingenieria Agroindustrial
 echo =========================================================================
 echo.
@@ -35,7 +35,7 @@ start http://localhost:8000
 
 echo.
 echo =========================================================================
-echo   Nexus IA v2.1 ejecutandose en: http://localhost:8000
+echo   Nexus IA v3.0 ejecutandose en: http://localhost:8000
 echo   Documentacion Swagger de APIs: http://localhost:8000/docs
 echo   Para apagar el sistema por completo, ejecuta: detener_nexus.bat
 echo =========================================================================

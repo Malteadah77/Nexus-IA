@@ -446,7 +446,9 @@ def submit_chat_feedback(
 ):
     """Registra la valoración útil/no útil (👍/👎) de una respuesta del asistente (HU20)."""
     try:
-        saved = feedback_service.record_feedback(req)
+        saved = feedback_service.record_feedback(
+            req, user_id=current_user.get("id") if current_user else None
+        )
         return {"status": "ok", "feedback": saved}
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
