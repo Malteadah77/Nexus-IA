@@ -1,4 +1,4 @@
-# Dependencias del Backend Nexus IA (Python 3.10+)
+# Dependencias del Backend Nexus IA v3.0.0 (Python 3.10+)
 fastapi>=0.115.0
 uvicorn[standard]>=0.32.0
 pydantic>=2.9.0
@@ -8,3 +8,6 @@ reportlab>=4.2.0
 google-genai>=1.0.0
 supabase>=2.9.0
 pymupdf>=1.24.0
+slowapi>=0.1.9
+python-multipart>=0.0.9
+httpx>=0.27.0

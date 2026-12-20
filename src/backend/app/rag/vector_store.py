@@ -1,8 +1,7 @@
 import os
-import json
 import logging
 import numpy as np
-from typing import List, Dict, Any, Optional
+from typing import List, Dict, Any
 
 logger = logging.getLogger("nexus.vector_store")
 if not logger.handlers:
@@ -11,10 +10,15 @@ if not logger.handlers:
     logger.addHandler(_handler)
     logger.setLevel(logging.INFO)
 
+
 class VectorStore:
     def __init__(self, supabase_url: str = None, supabase_key: str = None):
-        self.url = supabase_url or os.getenv("SUPABASE_URL", "").strip()
-        self.key = supabase_key or os.getenv("SUPABASE_KEY", "").strip()
+        self.url = (supabase_url or os.getenv("SUPABASE_URL", "")).strip()
+        self.key = (
+            supabase_key
+            or os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
+            or os.getenv("SUPABASE_KEY", "")
+        ).strip()
         self.supabase = None
         self.memory_store: List[Dict[str, Any]] = []
 
@@ -31,6 +35,7 @@ class VectorStore:
         return self.supabase is not None
 
     def upsert_chunks(self, records: List[Dict[str, Any]]) -> int:
+        cloud_inserted = None
         if self.supabase:
             try:
                 data = [{
@@ -44,21 +49,24 @@ class VectorStore:
                     "contenido": r["contenido"],
                     "palabras_clave": r.get("palabras_clave", []),
                     "tokens_estimados": int(r.get("tokens_estimados", 0)),
-                    "embedding": r["embedding"]
+                    "embedding": r["embedding"],
                 } for r in records]
                 res = self.supabase.table("nexus_knowledge_chunks").upsert(data, on_conflict="chunk_id").execute()
                 logger.info(f"Upsert exitoso en Supabase: {len(records)} chunks indexados.")
-                return len(res.data) if res.data else len(records)
+                cloud_inserted = len(res.data) if res.data else len(records)
             except Exception as e:
                 logger.warning(f"Error persistiendo chunks en Supabase pgvector ({e}). Fallback a memoria local.")
 
+        # Mantener siempre caché en memoria sincronizada para fallback y consultas offline rápidas
         existing_ids = {item["chunk_id"] for item in self.memory_store}
         for r in records:
             if r["chunk_id"] in existing_ids:
                 self.memory_store = [x if x["chunk_id"] != r["chunk_id"] else r for x in self.memory_store]
             else:
                 self.memory_store.append(r)
-        return len(records)
+                existing_ids.add(r["chunk_id"])
+
+        return cloud_inserted if cloud_inserted is not None else len(records)
 
     def search(self, query_vector: List[float], threshold: float = 0.50, limit: int = 4) -> List[Dict[str, Any]]:
         if self.supabase:
@@ -66,7 +74,7 @@ class VectorStore:
                 params = {
                     "query_embedding": query_vector,
                     "match_threshold": threshold,
-                    "match_count": limit
+                    "match_count": limit,
                 }
                 res = self.supabase.rpc("match_nexus_chunks", params).execute()
                 if res.data:
@@ -84,7 +92,10 @@ class VectorStore:
 
         results = []
         for item in self.memory_store:
-            d_vec = np.array(item["embedding"], dtype=np.float32)
+            emb = item.get("embedding")
+            if not emb:
+                continue
+            d_vec = np.array(emb, dtype=np.float32)
             d_norm = np.linalg.norm(d_vec)
             if d_norm == 0:
                 continue
@@ -96,6 +107,61 @@ class VectorStore:
 
         results.sort(key=lambda x: x["similarity"], reverse=True)
         return results[:limit]
+
+    def list_chunks(self, limit: int = 200) -> List[Dict[str, Any]]:
+        """Lista los chunks indexados (sin el vector embedding) desde Supabase o memoria local (HU14)."""
+        if self.supabase:
+            try:
+                res = (
+                    self.supabase.table("nexus_knowledge_chunks")
+                    .select(
+                        "chunk_id,carrera,fuente,tipo_documento,seccion,"
+                        "identificador_normativo,titulo,contenido,palabras_clave,"
+                        "tokens_estimados,created_at"
+                    )
+                    .order("chunk_id")
+                    .limit(limit)
+                    .execute()
+                )
+                if res.data:
+                    return res.data
+            except Exception as e:
+                logger.warning(f"Error listando chunks en Supabase: {e}. Usando memoria local.")
+
+        output = []
+        for item in self.memory_store[:limit]:
+            clean = {k: v for k, v in item.items() if k != "embedding"}
+            output.append(clean)
+        return output
+
+    def get_sources_summary(self) -> List[Dict[str, Any]]:
+        """Agrupa los chunks activos por fuente documental normativa (HU14)."""
+        chunks = self.list_chunks(limit=500)
+        grouped: Dict[str, Dict[str, Any]] = {}
+        for ch in chunks:
+            fuente = ch.get("fuente", "Fuente Normativa UNS")
+            entry = grouped.setdefault(
+                fuente,
+                {
+                    "fuente": fuente,
+                    "tipo_documento": ch.get("tipo_documento", "Normativa"),
+                    "carrera": ch.get("carrera", "Ingeniería Agroindustrial"),
+                    "chunks_count": 0,
+                    "count": 0,
+                    "tokens_totales": 0,
+                    "identificadores": [],
+                },
+            )
+            entry["chunks_count"] += 1
+            entry["count"] += 1
+            entry["tokens_totales"] += int(ch.get("tokens_estimados") or 0)
+            id_norm = (ch.get("identificador_normativo") or "").strip()
+            if id_norm and id_norm not in entry["identificadores"] and len(entry["identificadores"]) < 12:
+                entry["identificadores"].append(id_norm)
+
+        summary = list(grouped.values())
+        summary.sort(key=lambda x: x["chunks_count"], reverse=True)
+        return summary
 
     def count(self) -> int:
         if self.supabase:

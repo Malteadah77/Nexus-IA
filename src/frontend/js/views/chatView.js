@@ -1,7 +1,15 @@
-import { API_BASE_URL } from '../config/constants.js';
-import { state } from '../state/store.js';
+import { API_BASE_URL, TUTOR_QUICK_QUESTIONS } from '../config/constants.js';
+import { state, persistRateLimitUntil } from '../state/store.js';
 import { streamChatQuery, sendChatQuerySync, sendChatFeedback } from '../api/chatApi.js';
-import { triggerLucide, formatMessageContent, copyToClipboard } from '../utils/dom.js';
+import {
+  triggerLucide,
+  escapeHtml,
+  formatMessageContent,
+  copyToClipboard,
+  formatCountdownMMSS
+} from '../utils/dom.js';
+
+let rateLimitTimerId = null;
 
 function updateStreamingMessage(id, text) {
   const el = document.getElementById(`msg-text-${id}`);
@@ -10,6 +18,169 @@ function updateStreamingMessage(id, text) {
   }
   const scrollArea = document.getElementById('chat-scroll-area');
   if (scrollArea) scrollArea.scrollTop = scrollArea.scrollHeight;
+}
+
+export function syncChatAuthGate() {
+  const gate = document.getElementById('chat-auth-gate');
+  const content = document.getElementById('chat-authenticated-content');
+  if (gate) gate.classList.toggle('hidden', state.isAuthenticated);
+  if (content) content.classList.toggle('hidden', !state.isAuthenticated);
+
+  if (state.isAuthenticated) {
+    renderTutorBanner();
+    syncRateLimitCountdownUI();
+    renderMessages();
+  }
+  triggerLucide();
+}
+
+export function renderTutorBanner() {
+  const banner = document.getElementById('chat-tutor-banner');
+  if (!banner) return;
+
+  const canUseTutor =
+    state.isAuthenticated &&
+    (state.user?.rol === 'docente_tutor' || state.user?.rol === 'admin');
+
+  if (!canUseTutor) {
+    banner.classList.add('hidden');
+    return;
+  }
+
+  // Auto-enable for docente_tutor
+  if (state.user.rol === 'docente_tutor') {
+    state.tutorMode = true;
+  }
+
+  banner.classList.remove('hidden');
+  const isAdmin = state.user.rol === 'admin';
+  const active = Boolean(state.tutorMode);
+
+  banner.innerHTML = `
+    <div class="max-w-4xl mx-auto p-3.5 rounded-2xl border ${
+      active
+        ? 'bg-amber-500/10 dark:bg-amber-500/15 border-amber-500/35'
+        : 'bg-slate-100/80 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'
+    } space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg ${
+            active
+              ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300'
+              : 'bg-slate-200 dark:bg-slate-700 text-slate-500'
+          } flex items-center justify-center flex-shrink-0">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <p class="text-xs font-bold ${
+              active
+                ? 'text-amber-900 dark:text-amber-200'
+                : 'text-slate-700 dark:text-slate-300'
+            }">
+              ${
+                active
+                  ? 'Modo Docente Tutor Activo — Orientación Normativa para Tutoría y Supervisión PPP'
+                  : 'Modo Docente Tutor Disponible (HU21)'
+              }
+            </p>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400">
+              Las respuestas priorizan criterios de evaluación, seguimiento de tutorados y plazos de la R.R. N.° 026-92-UNS.
+            </p>
+          </div>
+        </div>
+        ${
+          isAdmin
+            ? `
+          <button id="chat-tutor-toggle-btn" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-bold border transition cursor-pointer ${
+            active
+              ? 'bg-amber-600 text-white border-amber-700 hover:bg-amber-700'
+              : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-amber-500'
+          }">
+            ${active ? 'Desactivar Modo Tutor' : 'Activar Modo Tutor'}
+          </button>
+        `
+            : `
+          <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-uns-burgundy/15 text-uns-burgundy dark:text-rose-200 border border-uns-burgundy/25">
+            HU21 Activo
+          </span>
+        `
+        }
+      </div>
+      ${
+        active
+          ? `
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-0.5">
+          ${TUTOR_QUICK_QUESTIONS.map(
+            (q) => `
+            <button type="button" data-quick-question="${escapeHtml(q.text)}" class="p-2.5 text-left rounded-xl bg-white/85 dark:bg-slate-900/75 border border-amber-500/25 hover:border-uns-burgundy/50 transition cursor-pointer group">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-[9px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300">${escapeHtml(q.tag)}</span>
+                <i data-lucide="arrow-up-right" class="w-3 h-3 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300"></i>
+              </div>
+              <p class="text-[11px] font-semibold text-slate-800 dark:text-slate-100 leading-snug">${escapeHtml(q.text)}</p>
+            </button>
+          `
+          ).join('')}
+        </div>
+      `
+          : ''
+      }
+    </div>
+  `;
+
+  document.getElementById('chat-tutor-toggle-btn')?.addEventListener('click', () => {
+    state.tutorMode = !state.tutorMode;
+    renderTutorBanner();
+  });
+
+  triggerLucide();
+}
+
+export function startRateLimitCountdown(retryAfterSeconds = 3600, customMessage = null) {
+  const seconds = Math.max(1, Number(retryAfterSeconds) || 3600);
+  persistRateLimitUntil(Date.now() + seconds * 1000);
+  syncRateLimitCountdownUI(customMessage);
+}
+
+export function syncRateLimitCountdownUI(customMessage = null) {
+  const banner = document.getElementById('chat-rate-limit-banner');
+  const countdownEl = document.getElementById('chat-rate-limit-countdown');
+  const msgEl = document.getElementById('chat-rate-limit-text');
+  const inputEl = document.getElementById('chat-input');
+  const sendBtn = document.getElementById('chat-send-btn');
+
+  if (rateLimitTimerId) {
+    clearInterval(rateLimitTimerId);
+    rateLimitTimerId = null;
+  }
+
+  const updateTick = () => {
+    const remainingSec = Math.ceil((state.rateLimitUntil - Date.now()) / 1000);
+    if (remainingSec <= 0) {
+      persistRateLimitUntil(0);
+      if (banner) banner.classList.add('hidden');
+      if (inputEl) inputEl.disabled = false;
+      if (sendBtn) sendBtn.disabled = false;
+      if (rateLimitTimerId) {
+        clearInterval(rateLimitTimerId);
+        rateLimitTimerId = null;
+      }
+      return;
+    }
+
+    if (banner) banner.classList.remove('hidden');
+    if (countdownEl) countdownEl.innerText = formatCountdownMMSS(remainingSec);
+    if (msgEl && customMessage) {
+      msgEl.innerText = customMessage;
+    }
+    if (inputEl) inputEl.disabled = true;
+    if (sendBtn) sendBtn.disabled = true;
+  };
+
+  updateTick();
+  if (state.rateLimitUntil > Date.now()) {
+    rateLimitTimerId = setInterval(updateTick, 1000);
+  }
 }
 
 function renderSourcesBlock(m) {
@@ -31,15 +202,15 @@ function renderSourcesBlock(m) {
             <div class="p-2.5 rounded-xl bg-slate-50/90 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 space-y-1.5">
               <div class="flex items-start justify-between gap-2">
                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-uns-burgundy/10 dark:bg-uns-burgundy/25 text-uns-burgundy dark:text-rose-200 font-mono">
-                  ${src.identificador_normativo || 'Norma UNS'}
+                  ${escapeHtml(src.identificador_normativo || 'Norma UNS')}
                 </span>
                 ${pct !== null ? `<span class="text-[10px] font-mono font-semibold text-emerald-600 dark:text-emerald-400">${pct}% match</span>` : ''}
               </div>
               <div class="font-semibold text-slate-900 dark:text-white leading-snug">
-                ${src.titulo || 'Referencia Normativa'}
+                ${escapeHtml(src.titulo || 'Referencia Normativa')}
               </div>
               <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate">
-                Fuente: ${src.fuente || 'UNS'}
+                Fuente: ${escapeHtml(src.fuente || 'UNS')}
               </div>
               ${pct !== null ? `
                 <div class="w-full h-1 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
@@ -63,6 +234,7 @@ export function renderMessages() {
     quickArea.classList.toggle('hidden', state.messages.length > 1);
   }
 
+  const userInitial = escapeHtml((state.user?.nombres || 'U').charAt(0).toUpperCase());
   let html = '';
   state.messages.forEach((m, idx) => {
     const isUser = m.role === 'user';
@@ -91,7 +263,7 @@ export function renderMessages() {
           }">
             <div id="msg-text-${m.id}" class="whitespace-pre-line">${formatMessageContent(m.content)}${m.isStreaming ? '<span class="cursor-blink"></span>' : ''}</div>
             <div class="mt-3 pt-2 border-t ${isUser ? 'border-white/15 text-rose-100/80' : 'border-slate-200/60 dark:border-slate-800/80 text-slate-400 dark:text-slate-500'} flex items-center justify-between gap-2 text-[10px]">
-              <span class="font-mono">${m.timestamp}</span>
+              <span class="font-mono">${escapeHtml(m.timestamp)}</span>
               ${!isUser && !m.isError ? `
                 <div class="flex items-center gap-2">
                   ${showFeedback ? `
@@ -118,7 +290,7 @@ export function renderMessages() {
         </div>
         ${isUser ? `
           <div class="w-8 h-8 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-300/60 dark:border-slate-700 flex-shrink-0 flex items-center justify-center font-bold text-xs">
-            ${state.user.nombres.charAt(0)}
+            ${userInitial}
           </div>
         ` : ''}
       </div>
@@ -146,7 +318,6 @@ export function renderMessages() {
 }
 
 function buildConversationHistory() {
-  // Excluir el mensaje de bienvenida inicial (índice 0) y errores; enviar los últimos 6 turnos (HU19)
   return state.messages
     .slice(1)
     .filter(m => !m.isError && !m.isStreaming && m.content && m.content.trim().length > 0)
@@ -155,11 +326,20 @@ function buildConversationHistory() {
 }
 
 export async function handleSendChat(text) {
+  if (!state.isAuthenticated) {
+    window.dispatchEvent(new CustomEvent('nexus:require-login'));
+    return;
+  }
+
+  if (state.rateLimitUntil > Date.now()) {
+    syncRateLimitCountdownUI();
+    return;
+  }
+
   const inputEl = document.getElementById('chat-input');
   const query = (text || (inputEl ? inputEl.value : '')).trim();
   if (!query || state.isChatLoading) return;
 
-  // Capturar historial previo antes de agregar el turno actual (HU19)
   const history = buildConversationHistory();
 
   if (inputEl) inputEl.value = '';
@@ -183,30 +363,61 @@ export async function handleSendChat(text) {
   renderMessages();
 
   try {
-    await streamChatQuery(query, {
-      onToken: (chunk) => {
-        assistantMsg.content += chunk;
-        updateStreamingMessage(assistantMsgId, assistantMsg.content);
+    await streamChatQuery(
+      query,
+      {
+        onToken: (chunk) => {
+          assistantMsg.content += chunk;
+          updateStreamingMessage(assistantMsgId, assistantMsg.content);
+        },
+        onSources: (sources, confidence) => {
+          assistantMsg.sources = sources;
+          assistantMsg.confidence = confidence;
+        },
+        onDone: (latency_ms, confidence) => {
+          assistantMsg.latency_ms = latency_ms;
+          assistantMsg.confidence = confidence;
+        },
+        onError: (message) => {
+          assistantMsg.content += `\nError del servidor: ${message}`;
+          assistantMsg.isError = true;
+        }
       },
-      onSources: (sources, confidence) => {
-        assistantMsg.sources = sources;
-        assistantMsg.confidence = confidence;
-      },
-      onDone: (latency_ms, confidence) => {
-        assistantMsg.latency_ms = latency_ms;
-        assistantMsg.confidence = confidence;
-      },
-      onError: (message) => {
-        assistantMsg.content += `\nError del servidor: ${message}`;
-        assistantMsg.isError = true;
-      }
-    }, history);
+      history,
+      state.tutorMode
+    );
     assistantMsg.isStreaming = false;
     renderMessages();
   } catch (streamErr) {
+    // Handle HTTP 429 Rate Limit (SC-003 CA02) directly without fallback
+    if (streamErr?.status === 429) {
+      const retryAfter = streamErr.retryAfter || 3600;
+      const limit = streamErr.limit || 15;
+      assistantMsg.content =
+        streamErr.detail ||
+        `Has alcanzado el límite institucional de ${limit} consultas/hora (SC-003). Espera a que finalice el temporizador.`;
+      assistantMsg.isError = true;
+      assistantMsg.isStreaming = false;
+      startRateLimitCountdown(
+        retryAfter,
+        `Has alcanzado el límite de ${limit} consultas/hora.`
+      );
+      renderMessages();
+      return;
+    }
+
+    // Handle 401/403/400 directly without sync fallback
+    if (streamErr?.status === 401 || streamErr?.status === 403 || streamErr?.status === 400) {
+      assistantMsg.content = streamErr.detail || streamErr.message || 'Acceso denegado o consulta inválida.';
+      assistantMsg.isError = true;
+      assistantMsg.isStreaming = false;
+      renderMessages();
+      return;
+    }
+
     console.warn('Fallo en streaming SSE, intentando fallback síncrono:', streamErr);
     try {
-      const data = await sendChatQuerySync(query, history);
+      const data = await sendChatQuerySync(query, history, state.tutorMode);
       assistantMsg.content = data.answer;
       assistantMsg.sources = data.sources || [];
       assistantMsg.confidence = data.confidence;
@@ -214,9 +425,22 @@ export async function handleSendChat(text) {
       assistantMsg.latency_ms = data.latency_ms;
       assistantMsg.isStreaming = false;
       renderMessages();
-    } catch {
+    } catch (syncErr) {
+      if (syncErr?.status === 429) {
+        const retryAfter = syncErr.retryAfter || 3600;
+        const limit = syncErr.limit || 15;
+        assistantMsg.content =
+          syncErr.detail ||
+          `Has alcanzado el límite institucional de ${limit} consultas/hora (SC-003).`;
+        assistantMsg.isError = true;
+        assistantMsg.isStreaming = false;
+        startRateLimitCountdown(retryAfter, `Has alcanzado el límite de ${limit} consultas/hora.`);
+        renderMessages();
+        return;
+      }
       assistantMsg.content =
-        `No se pudo comunicar con el servidor backend en ${API_BASE_URL}. Verifica que el servidor esté iniciado con iniciar_nexus.bat.`;
+        syncErr?.detail ||
+        `No se pudo comunicar con el servidor backend en ${API_BASE_URL}. Verifica que el servidor esté iniciado.`;
       assistantMsg.sources = [];
       assistantMsg.isError = true;
       assistantMsg.isStreaming = false;
@@ -259,7 +483,7 @@ function clearChat() {
 }
 
 export function initChatView() {
-  renderMessages();
+  syncChatAuthGate();
 
   const sendBtn = document.getElementById('chat-send-btn');
   const inputEl = document.getElementById('chat-input');
@@ -273,11 +497,13 @@ export function initChatView() {
 
   document.getElementById('chat-clear-btn')?.addEventListener('click', clearChat);
 
-  document.querySelectorAll('[data-quick-question]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const q = btn.getAttribute('data-quick-question');
+  // Delegated click listener so dynamic Tutor quick-prompts also trigger chat
+  document.getElementById('view-chat')?.addEventListener('click', (e) => {
+    const qBtn = e.target.closest('[data-quick-question]');
+    if (qBtn) {
+      const q = qBtn.getAttribute('data-quick-question');
       if (q) handleSendChat(q);
-    });
+    }
   });
 
   document.getElementById('chat-messages-container')?.addEventListener('click', (e) => {

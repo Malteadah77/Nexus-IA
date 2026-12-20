@@ -1,15 +1,15 @@
-import { apiUrl } from './client.js';
+import { authFetch } from './client.js';
 
-export async function streamChatQuery(question, handlers, history = []) {
-  const res = await fetch(apiUrl('/api/chat/stream'), {
+export async function streamChatQuery(question, handlers, history = [], tutorMode = false) {
+  const res = await authFetch('/api/chat/stream', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, history })
+    body: JSON.stringify({
+      question,
+      history,
+      tutor_mode: Boolean(tutorMode)
+    })
   });
-
-  if (!res.ok) {
-    throw new Error(`Error en servidor: ${res.status}`);
-  }
 
   const reader = res.body.getReader();
   const decoder = new TextDecoder('utf-8');
@@ -40,18 +40,21 @@ export async function streamChatQuery(question, handlers, history = []) {
   }
 }
 
-export async function sendChatQuerySync(question, history = []) {
-  const res = await fetch(apiUrl('/api/chat'), {
+export async function sendChatQuerySync(question, history = [], tutorMode = false) {
+  const res = await authFetch('/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ question, history })
+    body: JSON.stringify({
+      question,
+      history,
+      tutor_mode: Boolean(tutorMode)
+    })
   });
-  if (!res.ok) throw new Error(`Fallback failed: ${res.status}`);
   return res.json();
 }
 
 export async function sendChatFeedback({ message_id, rating, question = '', answer_preview = '' }) {
-  const res = await fetch(apiUrl('/api/chat/feedback'), {
+  const res = await authFetch('/api/chat/feedback', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -61,6 +64,5 @@ export async function sendChatFeedback({ message_id, rating, question = '', answ
       answer_preview
     })
   });
-  if (!res.ok) throw new Error(`Error enviando feedback: ${res.status}`);
   return res.json();
 }

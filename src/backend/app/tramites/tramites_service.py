@@ -1,19 +1,33 @@
-"""Servicio de gestión de trámites estudiantiles (TUPA 2022 UNS) y expedientes FUT.
+"""Servicio de gestión de trámites estudiantiles (TUPA 2022 UNS) y expedientes FUT v3.0.
 
-Implementa ADR-04 (persistencia atómica con threading.Lock) y ADR-06
-(Fuente Única de Verdad del catálogo TUPA desde data/processed/tupa_2022_procedimientos.json).
+Implementa ADR-04 (persistencia atómica con threading.Lock), ADR-06 (SSOT TUPA JSON),
+SC-002 (bloqueo duro >= 140 créditos y RUC 11 dígitos para Proc. 18 PPP),
+HU34 (gestión administrativa de expedientes) y HU40 (aislamiento de datos por usuario + sincronización Supabase).
 """
 import json
+import logging
 import os
+import re
 import threading
+import uuid
 from datetime import datetime
 from typing import Any, Dict, List, Optional
+
 from pydantic import BaseModel, Field
 
 from app.paths import TRAMITES_STORE_JSON, TUPA_JSON
 from app.tramites.pdf_fut_generator import generate_fut_pdf
 
+logger = logging.getLogger("nexus.tramites")
+if not logger.handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(logging.Formatter("[%(levelname)s] [%(name)s] %(message)s"))
+    logger.addHandler(_handler)
+    logger.setLevel(logging.INFO)
+
 VALID_STATUSES = {"BORRADOR", "ENVIADO_MESA_PARTES", "EN_EVALUACION", "APROBADO", "OBSERVADO"}
+PPP_MIN_CREDITOS = 140
+RUC_REGEX = re.compile(r"^\d{11}$")
 
 # Enriquecimiento UI/Wizard indexado por numero_procedimiento oficial del TUPA 2022 (Res. 766-2022-CU-R-UNS)
 WIZARD_ENRICHMENT: Dict[int, Dict[str, Any]] = {
@@ -144,6 +158,57 @@ WIZARD_ENRICHMENT: Dict[int, Dict[str, Any]] = {
 DEFAULT_WIZARD_NUMS = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 30]
 
 
+def validate_ppp_business_rules(
+    numero_tupa: int,
+    creditos_aprobados: Optional[int] = None,
+    empresa_receptora: Optional[str] = None,
+    representante_empresa: Optional[str] = None,
+    ruc_empresa: Optional[str] = None,
+    require_ruc_and_empresa: bool = False,
+) -> Optional[str]:
+    """Aplica el bloqueo normativo duro SC-002 (Art. 15, R.R. N.° 026-92-UNS) para Proc. 18 (Carta PPP).
+
+    Retorna el RUC limpio (11 dígitos) si aplica, o lanza ValueError ante incumplimiento.
+    """
+    if int(numero_tupa) != 18:
+        return (ruc_empresa or "").strip() or None
+
+    if creditos_aprobados is not None:
+        creds = int(creditos_aprobados)
+        if creds < PPP_MIN_CREDITOS:
+            raise ValueError(
+                f"Bloqueo normativo (Art. 15, R.R. N.° 026-92-UNS): Para solicitar la Carta de "
+                f"Presentación PPP necesitas un mínimo de 140 créditos aprobados. Actualmente declaras "
+                f"{creds} créditos. Regulariza tu avance curricular antes de emitir esta solicitud."
+            )
+
+    clean_ruc = re.sub(r"\s+", "", str(ruc_empresa or "")).strip()
+    if clean_ruc:
+        if not RUC_REGEX.match(clean_ruc):
+            raise ValueError(
+                "El RUC de la empresa receptora debe contener exactamente 11 dígitos numéricos (SUNAT)."
+            )
+    elif require_ruc_and_empresa:
+        raise ValueError(
+            "Para el Procedimiento N.° 18 (Carta de Presentación PPP) es obligatorio consignar "
+            "el RUC de la empresa receptora (11 dígitos)."
+        )
+
+    if require_ruc_and_empresa:
+        if not (empresa_receptora or "").strip():
+            raise ValueError(
+                "Para el Procedimiento N.° 18 (Carta de Presentación PPP) es obligatorio indicar "
+                "el nombre o razón social de la empresa receptora."
+            )
+        if not (representante_empresa or "").strip():
+            raise ValueError(
+                "Para el Procedimiento N.° 18 (Carta de Presentación PPP) es obligatorio indicar "
+                "el representante o destinatario de la empresa receptora."
+            )
+
+    return clean_ruc or None
+
+
 def load_tupa_catalog(tupa_json_path: str = None, include_all: bool = False) -> List[Dict[str, Any]]:
     """Carga el catálogo TUPA 2022 directamente desde la Fuente Única de Verdad JSON (ADR-06)."""
     src_path = str(tupa_json_path or TUPA_JSON)
@@ -214,6 +279,8 @@ class TramiteCreateRequest(BaseModel):
     direccion: str = Field(default="Nuevo Chimbote, Áncash")
     empresa_receptora: Optional[str] = None
     representante_empresa: Optional[str] = None
+    ruc_empresa: Optional[str] = None
+    creditos_aprobados: Optional[int] = Field(default=None, ge=0, le=260)
     fundamentacion_personalizada: Optional[str] = None
     requisitos_seleccionados: Optional[List[str]] = None
 
@@ -224,13 +291,47 @@ class TramiteStatusUpdateRequest(BaseModel):
     autor: Optional[str] = "Comisión Académica / Mesa de Partes"
 
 
+def _is_valid_uuid(val: Optional[str]) -> bool:
+    if not val:
+        return False
+    try:
+        uuid.UUID(str(val))
+        return True
+    except Exception:
+        return False
+
+
 class TramitesService:
-    def __init__(self, data_file: str = None, tupa_json_path: str = None):
+    def __init__(
+        self,
+        data_file: str = None,
+        tupa_json_path: str = None,
+        supabase_url: str = None,
+        supabase_key: str = None,
+        enable_cloud: bool = True,
+    ):
         self.data_file = str(data_file or TRAMITES_STORE_JSON)
         self.tupa_json_path = str(tupa_json_path or TUPA_JSON)
         self.catalogo: List[Dict[str, Any]] = load_tupa_catalog(self.tupa_json_path, include_all=False)
         self.records: List[Dict[str, Any]] = []
         self._lock = threading.Lock()
+        self.supabase = None
+
+        if enable_cloud:
+            url = (supabase_url or os.getenv("SUPABASE_URL", "")).strip()
+            key = (
+                supabase_key
+                or os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
+                or os.getenv("SUPABASE_KEY", "")
+            ).strip()
+            if url and key:
+                try:
+                    from supabase import create_client
+                    self.supabase = create_client(url, key)
+                except Exception as exc:
+                    logger.warning(f"TramitesService: modo local activado ({exc}).")
+                    self.supabase = None
+
         self._load_or_seed()
 
     def _load_or_seed(self):
@@ -245,11 +346,12 @@ class TramitesService:
         sample_records = [
             {
                 "expediente_id": "EXP-2026-AGRO-0018",
+                "user_id": None,
                 "fecha_registro": "04/11/2026 10:15",
-                "codigo_estudiante": "0202114001",
+                "codigo_estudiante": "0202314040",
                 "nombres_apellidos": "Murriel Zarzosa, Kenneth Alessandro",
-                "dni": "73458921",
-                "correo_institucional": "kmurrielz@uns.edu.pe",
+                "dni": "76843958",
+                "correo_institucional": "estudiante@uns.edu.pe",
                 "ciclo": "VIII Ciclo",
                 "telefono": "943-456789",
                 "direccion": "Urb. Bellamar Mz. E Lt. 12, Nuevo Chimbote",
@@ -261,6 +363,8 @@ class TramitesService:
                 "tasa_tupa": "Según tasa fijada por Facultad de Ingeniería",
                 "empresa_receptora": "Agroindustrias del Santa S.A.C.",
                 "representante_empresa": "Ing. Roberto Sánchez Paredes (Gerente de Planta)",
+                "ruc_empresa": "20531849201",
+                "creditos_declarados": 145,
                 "fundamentacion": (
                     "Habiendo alcanzado los 140 créditos aprobados del plan curricular de Ingeniería "
                     "Agroindustrial (Art. 15, R.R. N.° 026-92-UNS), solicito la emisión de la Carta "
@@ -296,11 +400,12 @@ class TramitesService:
             },
             {
                 "expediente_id": "EXP-2026-AGRO-0016",
+                "user_id": None,
                 "fecha_registro": "28/10/2026 09:40",
-                "codigo_estudiante": "0202114001",
+                "codigo_estudiante": "0202314040",
                 "nombres_apellidos": "Murriel Zarzosa, Kenneth Alessandro",
-                "dni": "73458921",
-                "correo_institucional": "kmurrielz@uns.edu.pe",
+                "dni": "76843958",
+                "correo_institucional": "estudiante@uns.edu.pe",
                 "ciclo": "VIII Ciclo",
                 "telefono": "943-456789",
                 "direccion": "Urb. Bellamar Mz. E Lt. 12, Nuevo Chimbote",
@@ -312,6 +417,8 @@ class TramitesService:
                 "tasa_tupa": "Tasa por ciclo o certificado oficial según TUPA",
                 "empresa_receptora": None,
                 "representante_empresa": None,
+                "ruc_empresa": None,
+                "creditos_declarados": 145,
                 "fundamentacion": "Requiriendo la acreditación oficial de asignaturas para postulación a estancia de investigación en biotecnología agroalimentaria.",
                 "requisitos_adjuntos": [
                     "FUT dirigido al Decano de la Facultad",
@@ -363,12 +470,51 @@ class TramitesService:
                     os.fsync(f.fileno())
                 os.replace(temp_file, self.data_file)
             except Exception as e:
-                print(f"Error guardando tramites_store de forma atómica: {e}")
+                logger.warning(f"Error guardando tramites_store de forma atómica: {e}")
                 if os.path.exists(temp_file):
                     try:
                         os.remove(temp_file)
                     except Exception:
                         pass
+
+    def _sync_record_to_supabase(self, record: Dict[str, Any]) -> None:
+        if not self.supabase:
+            return
+        row = {
+            "expediente_id": record["expediente_id"],
+            "user_id": record.get("user_id") if _is_valid_uuid(record.get("user_id")) else None,
+            "fecha_registro": record["fecha_registro"],
+            "codigo_estudiante": record["codigo_estudiante"],
+            "nombres_apellidos": record["nombres_apellidos"],
+            "dni": record.get("dni", ""),
+            "correo_institucional": record["correo_institucional"],
+            "ciclo": record.get("ciclo", "VIII Ciclo"),
+            "telefono": record.get("telefono", ""),
+            "direccion": record.get("direccion", ""),
+            "numero_tupa": int(record["numero_tupa"]),
+            "tramite_nombre": record["tramite_nombre"],
+            "categoria": record["categoria"],
+            "autoridad_destinatario": record["autoridad_destinatario"],
+            "plazo_resolucion": record.get("plazo_resolucion", ""),
+            "tasa_tupa": record.get("tasa_tupa", ""),
+            "empresa_receptora": record.get("empresa_receptora"),
+            "representante_empresa": record.get("representante_empresa"),
+            "ruc_empresa": record.get("ruc_empresa"),
+            "creditos_declarados": record.get("creditos_declarados"),
+            "fundamentacion": record["fundamentacion"],
+            "requisitos_adjuntos": record.get("requisitos_adjuntos", []),
+            "estado_actual": record["estado_actual"],
+            "historial_estados": record.get("historial_estados", []),
+        }
+        try:
+            self.supabase.table("tramites").upsert(row, on_conflict="expediente_id").execute()
+        except Exception:
+            if row.get("user_id") is not None:
+                try:
+                    row["user_id"] = None
+                    self.supabase.table("tramites").upsert(row, on_conflict="expediente_id").execute()
+                except Exception:
+                    pass
 
     def listar_catalogo(self) -> List[Dict[str, Any]]:
         return self.catalogo
@@ -379,10 +525,31 @@ class TramitesService:
                 return p
         return None
 
-    def listar_tramites(self, codigo_estudiante: Optional[str] = None) -> List[Dict[str, Any]]:
-        if not codigo_estudiante:
-            return self.records
-        return [r for r in self.records if r.get("codigo_estudiante") == codigo_estudiante]
+    def listar_tramites(
+        self,
+        codigo_estudiante: Optional[str] = None,
+        user_id: Optional[str] = None,
+        user_email: Optional[str] = None,
+    ) -> List[Dict[str, Any]]:
+        rows = list(self.records)
+        if user_id:
+            email_low = (user_email or "").strip().lower()
+            filtered = []
+            for r in rows:
+                r_uid = r.get("user_id")
+                if r_uid and str(r_uid) == str(user_id):
+                    filtered.append(r)
+                elif r_uid is None:
+                    # Compatibilidad con registros semilla legados del propio estudiante
+                    same_code = codigo_estudiante and r.get("codigo_estudiante") == codigo_estudiante
+                    same_mail = email_low and (r.get("correo_institucional") or "").lower() == email_low
+                    if same_code or same_mail:
+                        filtered.append(r)
+            return filtered
+
+        if codigo_estudiante:
+            return [r for r in rows if r.get("codigo_estudiante") == codigo_estudiante]
+        return rows
 
     def obtener_tramite(self, expediente_id: str) -> Optional[Dict[str, Any]]:
         for r in self.records:
@@ -390,10 +557,37 @@ class TramitesService:
                 return r
         return None
 
-    def crear_tramite(self, req: TramiteCreateRequest) -> Dict[str, Any]:
+    def user_can_access_tramite(self, record: Dict[str, Any], user: Dict[str, Any]) -> bool:
+        if user.get("rol") in ("admin", "docente_tutor"):
+            return True
+        r_uid = record.get("user_id")
+        if r_uid and str(r_uid) == str(user.get("id")):
+            return True
+        if r_uid is None:
+            same_code = user.get("codigo_estudiante") and record.get("codigo_estudiante") == user.get("codigo_estudiante")
+            same_mail = user.get("email") and (record.get("correo_institucional") or "").lower() == user.get("email", "").lower()
+            return bool(same_code or same_mail)
+        return False
+
+    def crear_tramite(
+        self,
+        req: TramiteCreateRequest,
+        user_id: Optional[str] = None,
+        strict_ppp_validation: bool = False,
+    ) -> Dict[str, Any]:
         proc = self.obtener_procedimiento(req.numero_tupa)
         if not proc:
             raise ValueError(f"Procedimiento TUPA N.° {req.numero_tupa} no encontrado en el catálogo oficial.")
+
+        # SC-002: Bloqueo duro >= 140 créditos y validación de RUC 11 dígitos para Proc. 18 (PPP)
+        clean_ruc = validate_ppp_business_rules(
+            numero_tupa=req.numero_tupa,
+            creditos_aprobados=req.creditos_aprobados,
+            empresa_receptora=req.empresa_receptora,
+            representante_empresa=req.representante_empresa,
+            ruc_empresa=req.ruc_empresa,
+            require_ruc_and_empresa=strict_ppp_validation,
+        )
 
         existing_nums = [
             int(r["expediente_id"].split("-")[-1])
@@ -406,8 +600,9 @@ class TramitesService:
 
         fundamentacion = req.fundamentacion_personalizada or proc["fundamentacion_plantilla"]
         if req.empresa_receptora and proc.get("requiere_empresa"):
+            ruc_txt = f" (RUC: {clean_ruc})" if clean_ruc else ""
             fundamentacion += (
-                f" Informo que las prácticas se ejecutarán en: '{req.empresa_receptora}', "
+                f" Informo que las prácticas se ejecutarán en: '{req.empresa_receptora}'{ruc_txt}, "
                 f"a cargo de: '{req.representante_empresa or 'Gerencia Técnica'}'."
             )
 
@@ -415,6 +610,7 @@ class TramitesService:
 
         nuevo_registro = {
             "expediente_id": expediente_id,
+            "user_id": user_id,
             "fecha_registro": now_str,
             "codigo_estudiante": req.codigo_matricula,
             "nombres_apellidos": req.nombres_apellidos,
@@ -431,6 +627,8 @@ class TramitesService:
             "tasa_tupa": proc["tasa_tupa"],
             "empresa_receptora": req.empresa_receptora,
             "representante_empresa": req.representante_empresa,
+            "ruc_empresa": clean_ruc,
+            "creditos_declarados": req.creditos_aprobados,
             "fundamentacion": fundamentacion,
             "requisitos_adjuntos": requisitos,
             "estado_actual": "BORRADOR",
@@ -446,6 +644,7 @@ class TramitesService:
 
         self.records.insert(0, nuevo_registro)
         self._save()
+        self._sync_record_to_supabase(nuevo_registro)
         return nuevo_registro
 
     def actualizar_estado(
@@ -471,6 +670,7 @@ class TramitesService:
             "autor": autor,
         })
         self._save()
+        self._sync_record_to_supabase(record)
         return record
 
     def generar_pdf_tramite(self, expediente_id: str) -> Optional[bytes]:
@@ -495,6 +695,8 @@ class TramitesService:
             "plazo_resolucion": record.get("plazo_resolucion", "3 días hábiles"),
             "empresa_receptora": record.get("empresa_receptora"),
             "representante_empresa": record.get("representante_empresa"),
+            "ruc_empresa": record.get("ruc_empresa"),
+            "creditos_declarados": record.get("creditos_declarados"),
             "fundamentacion": record["fundamentacion"],
             "requisitos_adjuntos": record["requisitos_adjuntos"],
         }

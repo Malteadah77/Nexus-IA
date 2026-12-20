@@ -40,3 +40,9 @@ data/raw/
 # Datos mutables en tiempo de ejecución (conservar carpeta)
 data/runtime/*.tmp
 data/runtime/chat_feedback_store.json
+data/runtime/audit_logs.json
+data/runtime/chat_queries_log.json
+data/runtime/local_users_store.json
+
+# Grafos locales generados
+graphify-out/

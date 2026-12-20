@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nexus IA | E.P. Ingeniería Agroindustrial - UNS</title>
+  <title>Nexus IA v3.0 | E.P. Ingeniería Agroindustrial - UNS</title>
   <link rel="icon" type="image/jpeg" href="/static/assets/uns-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,6 +31,7 @@
     }
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="/static/css/main.css">
 </head>
 <body class="app-ambient-bg text-slate-900 dark:text-slate-100 min-h-screen antialiased transition-colors duration-200">
@@ -47,7 +48,7 @@
           <div class="flex items-center gap-2">
             <h1 class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white">NEXUS IA</h1>
             <span class="text-[10px] uppercase font-bold px-1.5 py-0.5 rounded-md bg-uns-burgundy/12 text-uns-burgundy dark:bg-uns-burgundy/30 dark:text-rose-200 border border-uns-burgundy/20">
-              v2.1
+              v3.0
             </span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate font-medium">E.P. Ing. Agroindustrial • UNS</p>
@@ -80,6 +81,12 @@
           <span>Seguimiento de Trámites</span>
         </button>
 
+        <!-- Role-Gated Admin Panel Nav Item (ONLY visible to admin) -->
+        <button id="nav-btn-admin" data-tab-target="admin" class="hidden w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/70">
+          <i data-lucide="shield-check" class="w-4 h-4 flex-shrink-0"></i>
+          <span>Panel Administrativo</span>
+        </button>
+
         <!-- Bento Status Box -->
         <div class="pt-5">
           <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
@@ -89,7 +96,7 @@
             <div class="flex items-center justify-between">
               <span class="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                 <i data-lucide="server" class="w-3.5 h-3.5 text-slate-400"></i>
-                FastAPI
+                FastAPI v3.0
               </span>
               <span class="flex items-center gap-1.5 font-semibold">
                 <span id="backend-status-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -123,21 +130,25 @@
         </div>
       </nav>
 
-      <!-- User Profile Mini Footer -->
+      <!-- User Profile / Auth Mini Footer -->
       <div class="p-3 border-t border-slate-200/70 dark:border-slate-800/80">
         <button data-open-profile class="w-full text-left flex items-center gap-3 p-2.5 rounded-2xl hover:bg-slate-200/60 dark:hover:bg-slate-800/70 cursor-pointer transition group">
-          <div id="user-avatar-initials" class="w-9 h-9 rounded-xl bg-gradient-to-br from-uns-burgundy/20 to-uns-burgundy/10 dark:from-uns-burgundy/40 dark:to-uns-darkBurgundy/30 text-uns-burgundy dark:text-rose-200 border border-uns-burgundy/20 flex items-center justify-center font-bold text-sm flex-shrink-0">
-            KM
+          <div id="user-avatar-initials" class="w-9 h-9 rounded-xl bg-gradient-to-br from-uns-burgundy/20 to-uns-burgundy/10 dark:from-uns-burgundy/40 dark:to-uns-darkBurgundy/30 text-uns-burgundy dark:text-rose-200 border border-uns-burgundy/20 flex items-center justify-center font-bold text-xs flex-shrink-0">
+            UNS
           </div>
           <div class="flex-1 min-w-0">
             <p id="user-display-name" class="text-xs font-bold text-slate-900 dark:text-white truncate">
-              Kenneth Alessandro
+              Iniciar Sesión
             </p>
             <p id="user-display-code" class="text-[11px] text-slate-500 dark:text-slate-400 truncate font-mono">
-              0202314040 • VIII Ciclo
+              Cuenta @uns.edu.pe
             </p>
+            <div class="flex items-center gap-1 mt-1">
+              <span id="user-role-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded-md border bg-slate-200/80 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-300/60 dark:border-slate-700">Invitado</span>
+              <span id="user-credits-badge" class="hidden text-[9px] font-mono font-bold px-1.5 py-0.5 rounded-md border">145 cr.</span>
+            </div>
           </div>
-          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300 transition"></i>
+          <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300 transition flex-shrink-0"></i>
         </button>
       </div>
     </aside>
@@ -156,7 +167,7 @@
             </h2>
             <p class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:flex items-center gap-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-uns-burgundy"></span>
-              Universidad Nacional del Santa — E.P. Ingeniería Agroindustrial
+              Universidad Nacional del Santa — E.P. Ingeniería Agroindustrial • v3.0
             </p>
           </div>
         </div>
@@ -168,181 +179,241 @@
             <button id="mob-nav-btn-normativa" data-tab-target="normativa" class="px-2 py-1 text-[11px] rounded-lg text-slate-600 dark:text-slate-400 cursor-pointer">PPP</button>
             <button id="mob-nav-btn-asistente_fut" data-tab-target="asistente_fut" class="px-2 py-1 text-[11px] rounded-lg text-slate-600 dark:text-slate-400 cursor-pointer">FUT</button>
             <button id="mob-nav-btn-seguimiento" data-tab-target="seguimiento" class="px-2 py-1 text-[11px] rounded-lg text-slate-600 dark:text-slate-400 cursor-pointer">Trámites</button>
+            <button id="mob-nav-btn-admin" data-tab-target="admin" class="hidden px-2 py-1 text-[11px] rounded-lg text-slate-600 dark:text-slate-400 cursor-pointer">Admin</button>
           </div>
+
+          <!-- Role + Credits Pill -->
+          <span id="top-role-pill" class="hidden"></span>
 
           <!-- Theme Toggle -->
           <button id="theme-toggle-btn" class="p-2.5 rounded-xl bento-card text-slate-600 dark:text-slate-300 hover:text-uns-burgundy dark:hover:text-rose-300 cursor-pointer transition" title="Cambiar Tema" aria-label="Cambiar modo oscuro o claro">
             <i id="theme-toggle-icon" data-lucide="sun" class="w-4 h-4"></i>
           </button>
 
-          <!-- Profile Button -->
+          <!-- Auth / Profile Button -->
           <button data-open-profile class="flex items-center gap-2 px-3 py-2 rounded-xl bento-card hover:border-uns-burgundy/50 text-xs font-semibold cursor-pointer transition">
             <i data-lucide="user-check" class="w-3.5 h-3.5 text-uns-burgundy dark:text-rose-400"></i>
-            <span id="top-user-code" class="hidden sm:inline font-mono text-slate-700 dark:text-slate-200">0202314040</span>
+            <span id="top-user-code" class="hidden sm:inline font-mono text-slate-700 dark:text-slate-200">Iniciar Sesión</span>
           </button>
         </div>
       </header>
 
       <!-- VIEW 1: CHAT -->
       <section id="view-chat" class="flex-1 flex flex-col h-full overflow-hidden">
-        <div id="chat-scroll-area" role="log" aria-live="polite" aria-label="Historial de mensajes de orientación académica" class="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-5">
-          <!-- Welcome Bento Grid & Quick Cards -->
-          <div id="chat-quick-cards" class="max-w-4xl mx-auto my-2 space-y-5 animate-fade-up">
-            <!-- Bento Row 1: Hero + 3 Key Institutional Facts -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
-              <div class="lg:col-span-7 p-5 rounded-2xl bento-card relative overflow-hidden">
-                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-uns-burgundy/10 dark:bg-uns-burgundy/20 blur-2xl pointer-events-none"></div>
-                <div class="relative flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                  <div class="w-14 h-14 rounded-full bg-white p-1 flex items-center justify-center flex-shrink-0 shadow-lg shadow-uns-burgundy/25 ring-2 ring-uns-burgundy/35 overflow-hidden">
-                    <img src="/static/assets/uns-logo.jpg" alt="Escudo Universidad Nacional del Santa" class="w-full h-full object-contain rounded-full" />
-                  </div>
-                  <div class="space-y-1.5">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
-                        <i data-lucide="shield-check" class="w-3 h-3"></i>
-                        RAG Verificado • Cero Alucinaciones
-                      </span>
-                      <a href="https://www.uns.edu.pe/#/ingenieria/ingenieria-agroindustrial" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-uns-burgundy/10 dark:bg-uns-burgundy/25 border border-uns-burgundy/20 text-uns-burgundy dark:text-rose-200 text-[10px] font-bold hover:bg-uns-burgundy/20 transition">
-                        <span>Portal Oficial UNS</span>
-                        <i data-lucide="external-link" class="w-2.5 h-2.5"></i>
-                      </a>
+        <!-- Access Gate (shown when unauthenticated) -->
+        <div id="chat-auth-gate" class="flex-1 overflow-y-auto p-6 flex items-center justify-center">
+          <div class="max-w-lg w-full bento-card rounded-3xl p-7 text-center space-y-5 animate-fade-up">
+            <div class="w-16 h-16 rounded-full bg-white p-1 mx-auto shadow-lg shadow-uns-burgundy/25 ring-2 ring-uns-burgundy/40 overflow-hidden">
+              <img src="/static/assets/uns-logo.jpg" alt="Escudo UNS" class="w-full h-full object-contain rounded-full" />
+            </div>
+            <div class="space-y-2">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-uns-burgundy/12 dark:bg-uns-burgundy/25 text-uns-burgundy dark:text-rose-200 text-[10px] font-bold uppercase tracking-wider border border-uns-burgundy/20">
+                <i data-lucide="lock" class="w-3 h-3"></i>
+                Acceso Institucional @uns.edu.pe
+              </span>
+              <h3 class="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                Chat de Orientación Académica con IA
+              </h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Inicia sesión con tu correo institucional <strong>@uns.edu.pe</strong> para consultar al motor RAG oficial de Ingeniería Agroindustrial, acceder al Modo Docente Tutor y resguardar tus trámites TUPA.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-1">
+              <button type="button" data-open-auth="login" class="px-5 py-2.5 rounded-xl btn-uns-primary text-xs font-bold flex items-center justify-center gap-2">
+                <i data-lucide="log-in" class="w-4 h-4"></i>
+                <span>Iniciar Sesión Institucional (@uns.edu.pe)</span>
+              </button>
+              <button type="button" data-open-auth="register" class="px-5 py-2.5 rounded-xl bento-card hover:border-uns-burgundy/50 text-xs font-bold text-slate-700 dark:text-slate-200 flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="user-plus" class="w-4 h-4 text-uns-burgundy dark:text-rose-300"></i>
+                <span>Crear Cuenta UNS</span>
+              </button>
+            </div>
+            <div class="pt-2 border-t border-slate-200/70 dark:border-slate-800/80">
+              <button type="button" data-tab-target="normativa" class="text-xs font-semibold text-uns-burgundy dark:text-rose-300 hover:underline inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                <span>Explorar Compendio PPP (026-92) sin iniciar sesión</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Authenticated Chat Container -->
+        <div id="chat-authenticated-content" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+          <!-- Modo Docente Tutor Banner (HU21) -->
+          <div id="chat-tutor-banner" class="hidden px-4 sm:px-6 pt-3 flex-shrink-0"></div>
+
+          <div id="chat-scroll-area" role="log" aria-live="polite" aria-label="Historial de mensajes de orientación académica" class="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-5">
+            <!-- Welcome Bento Grid & Quick Cards -->
+            <div id="chat-quick-cards" class="max-w-4xl mx-auto my-2 space-y-5 animate-fade-up">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+                <div class="lg:col-span-7 p-5 rounded-2xl bento-card relative overflow-hidden">
+                  <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-uns-burgundy/10 dark:bg-uns-burgundy/20 blur-2xl pointer-events-none"></div>
+                  <div class="relative flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-white p-1 flex items-center justify-center flex-shrink-0 shadow-lg shadow-uns-burgundy/25 ring-2 ring-uns-burgundy/35 overflow-hidden">
+                      <img src="/static/assets/uns-logo.jpg" alt="Escudo Universidad Nacional del Santa" class="w-full h-full object-contain rounded-full" />
                     </div>
-                    <h3 class="font-extrabold text-base text-slate-900 dark:text-white tracking-tight">
-                      Orientación Inteligente — Ingeniería Agroindustrial
-                    </h3>
-                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                      Consulta en lenguaje natural sobre el <strong>Reglamento PPP (R.R. 026-92)</strong>, procedimientos del <strong>TUPA 2022</strong> y redacción del <strong>FUT oficial</strong>.
-                    </p>
+                    <div class="space-y-1.5">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                          <i data-lucide="shield-check" class="w-3 h-3"></i>
+                          RAG Verificado • Cero Alucinaciones
+                        </span>
+                        <a href="https://www.uns.edu.pe/#/ingenieria/ingenieria-agroindustrial" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-uns-burgundy/10 dark:bg-uns-burgundy/25 border border-uns-burgundy/20 text-uns-burgundy dark:text-rose-200 text-[10px] font-bold hover:bg-uns-burgundy/20 transition">
+                          <span>Portal Oficial UNS</span>
+                          <i data-lucide="external-link" class="w-2.5 h-2.5"></i>
+                        </a>
+                      </div>
+                      <h3 class="font-extrabold text-base text-slate-900 dark:text-white tracking-tight">
+                        Orientación Inteligente — Ingeniería Agroindustrial
+                      </h3>
+                      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Consulta en lenguaje natural sobre el <strong>Reglamento PPP (R.R. 026-92)</strong>, procedimientos del <strong>TUPA 2022</strong> y redacción del <strong>FUT oficial</strong>.
+                      </p>
+                    </div>
                   </div>
+                </div>
+
+                <!-- 3 Compact Bento Shortcut Tiles -->
+                <div class="lg:col-span-5 grid grid-cols-3 gap-2.5">
+                  <button data-quick-question="¿Cuántos créditos necesito para iniciar mis prácticas preprofesionales?" class="p-3.5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
+                    <div class="w-8 h-8 rounded-xl bg-uns-burgundy/12 dark:bg-uns-burgundy/25 text-uns-burgundy dark:text-rose-300 flex items-center justify-center">
+                      <i data-lucide="award" class="w-4 h-4"></i>
+                    </div>
+                    <div class="mt-3">
+                      <div class="font-extrabold text-lg font-mono text-slate-900 dark:text-white leading-none">140</div>
+                      <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-1">Créditos mín. PPP</div>
+                    </div>
+                  </button>
+
+                  <button data-quick-question="¿Cuántas horas mínimas duran las prácticas preprofesionales?" class="p-3.5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
+                    <div class="w-8 h-8 rounded-xl bg-sky-500/12 dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 flex items-center justify-center">
+                      <i data-lucide="clock" class="w-4 h-4"></i>
+                    </div>
+                    <div class="mt-3">
+                      <div class="font-extrabold text-lg font-mono text-slate-900 dark:text-white leading-none">360h</div>
+                      <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-1">Duración / 3 meses</div>
+                    </div>
+                  </button>
+
+                  <button data-tab-target="asistente_fut" class="p-3.5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-500/12 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+                      <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+                    </div>
+                    <div class="mt-3">
+                      <div class="font-extrabold text-lg font-mono text-slate-900 dark:text-white leading-none">FUT</div>
+                      <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-1">Generar PDF oficial</div>
+                    </div>
+                  </button>
                 </div>
               </div>
 
-              <!-- 3 Compact Bento Shortcut Tiles -->
-              <div class="lg:col-span-5 grid grid-cols-3 gap-2.5">
-                <button data-quick-question="¿Cuántos créditos necesito para iniciar mis prácticas preprofesionales?" class="p-3.5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
-                  <div class="w-8 h-8 rounded-xl bg-uns-burgundy/12 dark:bg-uns-burgundy/25 text-uns-burgundy dark:text-rose-300 flex items-center justify-center">
-                    <i data-lucide="award" class="w-4 h-4"></i>
-                  </div>
-                  <div class="mt-3">
-                    <div class="font-extrabold text-lg font-mono text-slate-900 dark:text-white leading-none">140</div>
-                    <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-1">Créditos mín. PPP</div>
-                  </div>
-                </button>
+              <!-- Recommended Prompts Grid -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between px-0.5">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-uns-burgundy dark:text-rose-300 flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    Consultas Frecuentes Recomendadas
+                  </span>
+                  <span class="text-[11px] text-slate-400">Haz clic para consultar al instante</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button data-quick-question="¿Cuántos créditos necesito para iniciar mis prácticas preprofesionales?" class="p-3.5 text-left rounded-2xl bento-card bento-card-interactive group">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-uns-burgundy/10 dark:bg-uns-burgundy/25 text-uns-burgundy dark:text-rose-300">PPP • Art. 15</span>
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300 transition"></i>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">¿Cuántos créditos necesito para iniciar mis prácticas preprofesionales?</p>
+                  </button>
 
-                <button data-quick-question="¿Cuántas horas mínimas duran las prácticas preprofesionales?" class="p-3.5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
-                  <div class="w-8 h-8 rounded-xl bg-sky-500/12 dark:bg-sky-500/20 text-sky-600 dark:text-sky-300 flex items-center justify-center">
-                    <i data-lucide="clock" class="w-4 h-4"></i>
-                  </div>
-                  <div class="mt-3">
-                    <div class="font-extrabold text-lg font-mono text-slate-900 dark:text-white leading-none">360h</div>
-                    <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-1">Duración / 3 meses</div>
-                  </div>
-                </button>
+                  <button data-quick-question="¿Cuántas horas mínimas duran las prácticas preprofesionales?" class="p-3.5 text-left rounded-2xl bento-card bento-card-interactive group">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-500/10 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300">PPP • Art. 16</span>
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300 transition"></i>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">¿Cuántas horas mínimas duran las prácticas preprofesionales?</p>
+                  </button>
 
-                <button data-tab-target="asistente_fut" class="p-3.5 rounded-2xl bento-card bento-card-interactive text-left flex flex-col justify-between">
-                  <div class="w-8 h-8 rounded-xl bg-emerald-500/12 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
-                    <i data-lucide="file-plus-2" class="w-4 h-4"></i>
-                  </div>
-                  <div class="mt-3">
-                    <div class="font-extrabold text-lg font-mono text-slate-900 dark:text-white leading-none">FUT</div>
-                    <div class="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-1">Generar PDF oficial</div>
-                  </div>
-                </button>
+                  <button data-quick-question="¿Cuáles son los requisitos y plazo para reservar mi matrícula?" class="p-3.5 text-left rounded-2xl bento-card bento-card-interactive group">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">TUPA • N.° 13</span>
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300 transition"></i>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">¿Cuáles son los requisitos y plazo para reservar mi matrícula?</p>
+                  </button>
+
+                  <button data-quick-question="¿Cuál es el plazo máximo para presentar mi informe final de prácticas?" class="p-3.5 text-left rounded-2xl bento-card bento-card-interactive group">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/10 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300">Reglamento • Art. 18</span>
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300 transition"></i>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">¿Cuál es el plazo máximo para presentar mi informe final de prácticas?</p>
+                  </button>
+                </div>
               </div>
             </div>
 
-            <!-- Recommended Prompts Grid -->
-            <div class="space-y-2.5">
-              <div class="flex items-center justify-between px-0.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-uns-burgundy dark:text-rose-300 flex items-center gap-1.5">
-                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                  Consultas Frecuentes Recomendadas
-                </span>
-                <span class="text-[11px] text-slate-400">Haz clic para consultar al instante</span>
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button data-quick-question="¿Cuántos créditos necesito para iniciar mis prácticas preprofesionales?" class="p-3.5 text-left rounded-2xl bento-card bento-card-interactive group">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-uns-burgundy/10 dark:bg-uns-burgundy/25 text-uns-burgundy dark:text-rose-300">PPP • Art. 15</span>
-                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300 transition"></i>
-                  </div>
-                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">¿Cuántos créditos necesito para iniciar mis prácticas preprofesionales?</p>
-                </button>
-
-                <button data-quick-question="¿Cuántas horas mínimas duran las prácticas preprofesionales?" class="p-3.5 text-left rounded-2xl bento-card bento-card-interactive group">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-sky-500/10 dark:bg-sky-500/20 text-sky-700 dark:text-sky-300">PPP • Art. 16</span>
-                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300 transition"></i>
-                  </div>
-                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">¿Cuántas horas mínimas duran las prácticas preprofesionales?</p>
-                </button>
-
-                <button data-quick-question="¿Cuáles son los requisitos y plazo para reservar mi matrícula?" class="p-3.5 text-left rounded-2xl bento-card bento-card-interactive group">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">TUPA • N.° 13</span>
-                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300 transition"></i>
-                  </div>
-                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">¿Cuáles son los requisitos y plazo para reservar mi matrícula?</p>
-                </button>
-
-                <button data-quick-question="¿Cuál es el plazo máximo para presentar mi informe final de prácticas?" class="p-3.5 text-left rounded-2xl bento-card bento-card-interactive group">
-                  <div class="flex items-center justify-between mb-2">
-                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-500/10 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300">Reglamento • Art. 18</span>
-                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-uns-burgundy dark:group-hover:text-rose-300 transition"></i>
-                  </div>
-                  <p class="text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">¿Cuál es el plazo máximo para presentar mi informe final de prácticas?</p>
-                </button>
-              </div>
-            </div>
+            <!-- Messages List -->
+            <div id="chat-messages-container" class="max-w-4xl mx-auto space-y-4"></div>
           </div>
 
-          <!-- Messages List -->
-          <div id="chat-messages-container" class="max-w-4xl mx-auto space-y-4"></div>
-        </div>
-
-        <!-- Floating Glassmorphic Chat Composer -->
-        <div class="p-3 sm:p-4 border-t glass-panel flex-shrink-0">
-          <div class="max-w-4xl mx-auto">
-            <div class="composer-shell flex items-center gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 shadow-sm transition-all">
-              <div class="pl-2.5 text-slate-400 hidden sm:flex">
-                <i data-lucide="sparkles" class="w-4 h-4 text-uns-burgundy/70 dark:text-rose-400/80"></i>
+          <!-- Floating Glassmorphic Chat Composer -->
+          <div class="p-3 sm:p-4 border-t glass-panel flex-shrink-0">
+            <div class="max-w-4xl mx-auto space-y-2">
+              <!-- HTTP 429 Rate Limit Live Countdown Alert (SC-003 CA02) -->
+              <div id="chat-rate-limit-banner" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 flex flex-wrap items-center justify-between gap-2 text-xs text-rose-800 dark:text-rose-200 animate-fade-up">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-rose-600 dark:text-rose-400 flex-shrink-0"></i>
+                  <span>
+                    <strong id="chat-rate-limit-text">Has alcanzado el límite de 15 consultas/hora.</strong>
+                    Podrás volver a consultar en
+                  </span>
+                </div>
+                <span id="chat-rate-limit-countdown" class="font-mono font-extrabold text-sm px-2.5 py-0.5 rounded-lg bg-rose-600 text-white">60:00</span>
               </div>
-              <input
-                id="chat-input"
-                type="text"
-                placeholder="Escribe tu consulta sobre créditos, prácticas PPP, TUPA o trámites FUT..."
-                class="flex-1 bg-transparent border-0 px-2.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
-              />
-              <button
-                id="chat-send-btn"
-                aria-label="Enviar consulta"
-                class="px-4 py-2.5 rounded-xl btn-uns-primary text-xs font-semibold flex items-center gap-1.5"
-              >
-                <span class="hidden sm:inline">Enviar</span>
-                <i data-lucide="send" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-2 px-1">
-              <span class="flex items-center gap-1.5">
-                <i data-lucide="lock" class="w-3 h-3 text-emerald-500"></i>
-                Respuestas fundamentadas exclusivamente en la normativa oficial de la UNS.
-              </span>
-              <button id="chat-clear-btn" class="hover:text-uns-burgundy dark:hover:text-rose-300 text-[11px] font-medium flex items-center gap-1 cursor-pointer transition">
-                <i data-lucide="trash-2" class="w-3 h-3"></i>
-                <span>Limpiar</span>
-              </button>
+
+              <div class="composer-shell flex items-center gap-2 p-1.5 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 shadow-sm transition-all">
+                <div class="pl-2.5 text-slate-400 hidden sm:flex">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-uns-burgundy/70 dark:text-rose-400/80"></i>
+                </div>
+                <input
+                  id="chat-input"
+                  type="text"
+                  placeholder="Escribe tu consulta sobre créditos, prácticas PPP, TUPA o trámites FUT..."
+                  class="flex-1 bg-transparent border-0 px-2.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
+                />
+                <button
+                  id="chat-send-btn"
+                  aria-label="Enviar consulta"
+                  class="px-4 py-2.5 rounded-xl btn-uns-primary text-xs font-semibold flex items-center gap-1.5"
+                >
+                  <span class="hidden sm:inline">Enviar</span>
+                  <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 px-1">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="lock" class="w-3 h-3 text-emerald-500"></i>
+                  Respuestas fundamentadas exclusivamente en la normativa oficial de la UNS.
+                </span>
+                <button id="chat-clear-btn" class="hover:text-uns-burgundy dark:hover:text-rose-300 text-[11px] font-medium flex items-center gap-1 cursor-pointer transition">
+                  <i data-lucide="trash-2" class="w-3 h-3"></i>
+                  <span>Limpiar</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 2: COMPENDIO NORMATIVO PPP -->
+      <!-- VIEW 2: COMPENDIO NORMATIVO PPP (PUBLICLY ACCESSIBLE) -->
       <section id="view-normativa" class="hidden flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6">
         <div class="max-w-5xl mx-auto space-y-6 animate-fade-up">
-          <!-- Header + Search -->
           <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div class="space-y-1">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-uns-burgundy dark:text-rose-300">Resolución Rectoral N.° 026-92-UNS</span>
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-uns-burgundy dark:text-rose-300">Resolución Rectoral N.° 026-92-UNS</span>
+                <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">Acceso Público</span>
+              </div>
               <h3 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Compendio Normativo de Prácticas Preprofesionales
               </h3>
@@ -361,7 +432,6 @@
             </div>
           </div>
 
-          <!-- Bento KPI Strip -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="p-4 rounded-2xl bento-card flex items-center gap-3.5">
               <div class="w-10 h-10 rounded-xl bg-uns-burgundy/12 dark:bg-uns-burgundy/25 text-uns-burgundy dark:text-rose-300 flex items-center justify-center flex-shrink-0">
@@ -394,7 +464,6 @@
             </div>
           </div>
 
-          <!-- Category Filter Pills -->
           <div class="flex flex-wrap gap-2">
             <button data-reg-category="Todos" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition btn-uns-primary">Todos</button>
             <button data-reg-category="Requisitos" class="px-3.5 py-1.5 rounded-xl text-xs font-medium cursor-pointer transition bento-card text-slate-600 dark:text-slate-300 hover:border-uns-burgundy/50">Requisitos</button>
@@ -409,7 +478,32 @@
 
       <!-- VIEW 3: ASISTENTE FUT (WIZARD) -->
       <section id="view-asistente_fut" class="hidden flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6">
-        <div class="max-w-5xl mx-auto space-y-6 animate-fade-up">
+        <!-- Access Gate -->
+        <div id="fut-auth-gate" class="h-full flex items-center justify-center p-4">
+          <div class="max-w-lg w-full bento-card rounded-3xl p-7 text-center space-y-5 animate-fade-up">
+            <div class="w-14 h-14 rounded-2xl bg-uns-burgundy/12 dark:bg-uns-burgundy/25 text-uns-burgundy dark:text-rose-300 mx-auto flex items-center justify-center">
+              <i data-lucide="file-signature" class="w-7 h-7"></i>
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Asistente Interactivo FUT (PDF Oficial)</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Inicia sesión con tu cuenta institucional <strong>@uns.edu.pe</strong> para autocompletar tu FUT, verificar tus <strong>140 créditos aprobados (Art. 15 / SC-002)</strong> y registrar tus expedientes en la nube.
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+              <button type="button" data-open-auth="login" class="px-5 py-2.5 rounded-xl btn-uns-primary text-xs font-bold flex items-center justify-center gap-2">
+                <i data-lucide="log-in" class="w-4 h-4"></i>
+                <span>Iniciar Sesión Institucional (@uns.edu.pe)</span>
+              </button>
+              <button type="button" data-open-auth="register" class="px-5 py-2.5 rounded-xl bento-card hover:border-uns-burgundy/50 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
+                Crear Cuenta UNS
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Authenticated Wizard -->
+        <div id="fut-authenticated-content" class="hidden max-w-5xl mx-auto space-y-6 animate-fade-up">
           <!-- Wizard Stepper Indicator -->
           <div class="bento-card rounded-2xl p-4 sm:p-5">
             <div class="flex items-center justify-between max-w-2xl mx-auto">
@@ -458,7 +552,7 @@
             <div class="flex items-center justify-between">
               <div>
                 <h3 class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">Paso 2: Datos del Solicitante y Fundamentación</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Revisa tus datos autocompletados y personaliza el petitorio oficial para el FUT.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Revisa tus datos autocompletados, validación normativa SC-002 y petitorio oficial.</p>
               </div>
               <button data-wizard-goto="1" class="px-3 py-1.5 rounded-xl bento-card text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-uns-burgundy/50 flex items-center gap-1.5 cursor-pointer">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
@@ -470,26 +564,36 @@
               <div class="lg:col-span-7 bento-card rounded-2xl p-5 space-y-4">
                 <div id="step2-proc-header" class="p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-3"></div>
 
+                <!-- Live SC-002 Normative Credits Guard (Art. 15 R.R. 026-92-UNS) -->
+                <div id="step2-creditos-guard" class="hidden"></div>
+
+                <!-- Backend / Validation Error Banner -->
+                <div id="step2-error-banner" class="hidden p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/55 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200"></div>
+
                 <div id="step2-empresa-box" class="p-4 rounded-xl bg-uns-burgundy/6 dark:bg-uns-burgundy/15 border border-uns-burgundy/25 space-y-3">
                   <span class="text-xs font-bold text-uns-burgundy dark:text-rose-300 flex items-center gap-1.5">
                     <i data-lucide="building-2" class="w-4 h-4"></i>
-                    Datos de la Entidad Receptora de Prácticas
+                    Datos de la Entidad Receptora de Prácticas (Proc. N.° 18)
                   </span>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
                       <label for="step2-empresa" class="block text-slate-600 dark:text-slate-300 font-medium mb-1">Razón Social / Empresa:</label>
-                      <input id="step2-empresa" type="text" value="Agroindustrias del Santa S.A.C." class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
+                      <input id="step2-empresa" type="text" value="Agroindustrias del Santa S.A.C." class="w-full uns-input bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
                     </div>
                     <div>
                       <label for="step2-rep" class="block text-slate-600 dark:text-slate-300 font-medium mb-1">Gerente de Planta / Representante:</label>
-                      <input id="step2-rep" type="text" value="Ing. Roberto Sánchez Paredes" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
+                      <input id="step2-rep" type="text" value="Ing. Roberto Sánchez Paredes" class="w-full uns-input bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
                     </div>
+                  </div>
+                  <div class="text-xs">
+                    <label for="step2-ruc" class="block text-slate-600 dark:text-slate-300 font-medium mb-1">RUC de Empresa Receptora (11 dígitos):</label>
+                    <input id="step2-ruc" type="text" maxlength="11" value="20531789421" placeholder="20531789421" class="w-full sm:w-64 uns-input font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
                   </div>
                 </div>
 
                 <div class="space-y-1.5 text-xs">
                   <label for="step2-justificacion" class="block text-slate-700 dark:text-slate-300 font-semibold">Fundamentación de Hecho y Derecho (Petitorio):</label>
-                  <textarea id="step2-justificacion" rows="5" class="w-full bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white leading-relaxed"></textarea>
+                  <textarea id="step2-justificacion" rows="5" class="w-full uns-input bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white leading-relaxed"></textarea>
                   <p class="text-[11px] text-slate-400">Puedes editar o complementar el texto sugerido según tu caso particular.</p>
                 </div>
 
@@ -512,8 +616,8 @@
                     Datos del Solicitante
                   </span>
                   <div id="step2-student-preview" class="space-y-2 text-slate-600 dark:text-slate-400"></div>
-                  <button data-open-profile class="w-full mt-1 py-2 text-[11px] font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-uns-burgundy/50 hover:text-uns-burgundy dark:hover:text-rose-300 cursor-pointer transition">
-                    Modificar Datos del Perfil
+                  <button data-open-auth="profile" class="w-full mt-1 py-2 text-[11px] font-semibold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-uns-burgundy/50 hover:text-uns-burgundy dark:hover:text-rose-300 cursor-pointer transition">
+                    Modificar Datos / Créditos en Perfil
                   </button>
                 </div>
 
@@ -555,7 +659,6 @@
               </div>
             </div>
 
-            <!-- Interactive PDF Viewer & Printable text box -->
             <div class="bento-card rounded-2xl p-5 space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/70 dark:border-slate-800/80 pb-3">
                 <div class="flex items-center gap-2">
@@ -566,12 +669,8 @@
                   <span id="step3-exp-badge" class="font-mono text-[10px] font-bold px-2 py-0.5 rounded-md bg-uns-burgundy/10 dark:bg-uns-burgundy/25 text-uns-burgundy dark:text-rose-300"></span>
                 </div>
                 <div class="flex items-center gap-1.5">
-                  <button id="step3-tab-pdf" class="px-3 py-1.5 rounded-lg text-xs font-semibold btn-uns-primary" aria-label="Ver vista previa en PDF">
-                    Visor PDF
-                  </button>
-                  <button id="step3-tab-text" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition" aria-label="Ver vista previa en texto">
-                    Texto
-                  </button>
+                  <button id="step3-tab-pdf" class="px-3 py-1.5 rounded-lg text-xs font-semibold btn-uns-primary" aria-label="Ver vista previa en PDF">Visor PDF</button>
+                  <button id="step3-tab-text" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition" aria-label="Ver vista previa en texto">Texto</button>
                   <button id="step3-copy-btn" class="ml-1 px-2.5 py-1.5 rounded-lg text-xs text-uns-burgundy dark:text-rose-300 font-semibold flex items-center gap-1 hover:bg-uns-burgundy/10 cursor-pointer transition" aria-label="Copiar texto del FUT">
                     <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                     <span>Copiar</span>
@@ -579,12 +678,10 @@
                 </div>
               </div>
 
-              <!-- Container 1: PDF Iframe -->
               <div id="step3-pdf-container" class="w-full h-[480px] rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950">
                 <iframe id="step3-pdf-frame" class="w-full h-full border-0" src="" title="Previsualización Oficial de Documento FUT"></iframe>
               </div>
 
-              <!-- Container 2: Text Box -->
               <div id="step3-text-container" class="hidden">
                 <div id="printable-fut-box" class="p-4 rounded-xl font-mono text-[11px] leading-relaxed bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 max-h-[380px] overflow-y-auto custom-scrollbar whitespace-pre-wrap select-all">
                   <span id="step3-fut-text"></span>
@@ -597,23 +694,56 @@
 
       <!-- VIEW 4: SEGUIMIENTO DE TRÁMITES -->
       <section id="view-seguimiento" class="hidden flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6">
-        <div class="max-w-6xl mx-auto space-y-5 animate-fade-up">
+        <!-- Access Gate -->
+        <div id="seguimiento-auth-gate" class="h-full flex items-center justify-center p-4">
+          <div class="max-w-lg w-full bento-card rounded-3xl p-7 text-center space-y-5 animate-fade-up">
+            <div class="w-14 h-14 rounded-2xl bg-uns-burgundy/12 dark:bg-uns-burgundy/25 text-uns-burgundy dark:text-rose-300 mx-auto flex items-center justify-center">
+              <i data-lucide="clock-3" class="w-7 h-7"></i>
+            </div>
+            <div class="space-y-2">
+              <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Seguimiento de Expedientes en la Nube</h3>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                Inicia sesión con tu cuenta institucional <strong>@uns.edu.pe</strong> para consultar el estado en tiempo real de tus trámites FUT sincronizados con Supabase (HU32).
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+              <button type="button" data-open-auth="login" class="px-5 py-2.5 rounded-xl btn-uns-primary text-xs font-bold flex items-center justify-center gap-2">
+                <i data-lucide="log-in" class="w-4 h-4"></i>
+                <span>Iniciar Sesión Institucional (@uns.edu.pe)</span>
+              </button>
+              <button type="button" data-open-auth="register" class="px-5 py-2.5 rounded-xl bento-card hover:border-uns-burgundy/50 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
+                Crear Cuenta UNS
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Authenticated Seguimiento Content -->
+        <div id="seguimiento-authenticated-content" class="hidden max-w-6xl mx-auto space-y-5 animate-fade-up">
           <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
             <div class="space-y-1">
-              <span class="text-[10px] font-bold uppercase tracking-widest text-uns-burgundy dark:text-rose-300">Mesa de Partes &amp; Expedientes</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-uns-burgundy dark:text-rose-300">Mesa de Partes &amp; Expedientes</span>
+                <span id="seguimiento-sync-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Sincronizando...</span>
+              </div>
               <h3 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Seguimiento de Trámites Estudiantiles</h3>
               <p class="text-xs text-slate-500 dark:text-slate-400">Monitoreo cronológico en tiempo real de tus solicitudes FUT ante la UNS.</p>
             </div>
-            <button id="seguimiento-new-btn" class="px-4 py-2.5 rounded-xl btn-uns-primary text-xs font-semibold flex items-center gap-1.5 self-start sm:self-auto">
-              <i data-lucide="plus" class="w-4 h-4"></i>
-              <span>Nuevo Trámite FUT</span>
-            </button>
+            <div class="flex items-center gap-2 self-start sm:self-auto">
+              <button id="seguimiento-refresh-btn" class="p-2.5 rounded-xl bento-card text-slate-600 dark:text-slate-300 hover:border-uns-burgundy/50 cursor-pointer transition" title="Sincronizar expedientes">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              </button>
+              <button id="seguimiento-new-btn" class="px-4 py-2.5 rounded-xl btn-uns-primary text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Nuevo Trámite FUT</span>
+              </button>
+            </div>
           </div>
 
-          <!-- Dynamic Bento KPI Row -->
+          <div id="seguimiento-alert-banner" class="hidden"></div>
+
           <div id="seguimiento-kpi-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
 
-          <!-- Filters Bar -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bento-card p-3 rounded-2xl">
             <div class="flex flex-wrap gap-1.5">
               <button data-exp-status="TODOS" class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer btn-uns-primary">Todos</button>
@@ -621,91 +751,463 @@
               <button data-exp-status="ENVIADO_MESA_PARTES" class="px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">Mesa de Partes</button>
               <button data-exp-status="EN_EVALUACION" class="px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">En Evaluación</button>
               <button data-exp-status="APROBADO" class="px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">Aprobado</button>
+              <button data-exp-status="OBSERVADO" class="px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800">Observado</button>
             </div>
             <div class="relative w-full sm:w-64">
               <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="expedientes-search-input" type="text" placeholder="Buscar por código de expediente..." class="w-full bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400" />
+              <input id="expedientes-search-input" type="text" placeholder="Buscar por código de expediente..." class="w-full uns-input bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400" />
             </div>
           </div>
 
-          <!-- Cards List -->
           <div id="seguimiento-list" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: PANEL ADMINISTRATIVO (HU04, HU11-14, HU34-36, SC-003) -->
+      <section id="view-admin" class="hidden flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6">
+        <div class="max-w-6xl mx-auto space-y-5 animate-fade-up">
+          <!-- Admin Header & Sub-tabs -->
+          <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-uns-burgundy dark:text-rose-300">Consola de Administración UNS • Rol Admin</span>
+              <h3 class="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">Panel Administrativo Nexus IA v3.0</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Gestión de la base vectorial RAG, bandeja global de expedientes FUT, analítica institucional, roles y auditoría SC-003.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="admin-subtab-btn-knowledge" type="button" class="px-4 py-2 rounded-xl text-xs font-bold btn-uns-primary flex items-center gap-2">
+                <i data-lucide="database" class="w-4 h-4"></i>
+                <span>Base de Conocimiento</span>
+              </button>
+              <button id="admin-subtab-btn-tramites" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bento-card text-slate-600 dark:text-slate-300 flex items-center gap-2 cursor-pointer">
+                <i data-lucide="inbox" class="w-4 h-4"></i>
+                <span>Bandeja de Expedientes</span>
+              </button>
+              <button id="admin-subtab-btn-analytics" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bento-card text-slate-600 dark:text-slate-300 flex items-center gap-2 cursor-pointer">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                <span>Analítica, Roles y Auditoría</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ADMIN SUB-TAB 1: BASE DE CONOCIMIENTO (HU11, HU12, HU14) -->
+          <div id="admin-panel-knowledge" class="space-y-5">
+            <div id="admin-kb-alert" class="hidden"></div>
+            <div id="admin-kb-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <!-- Web Ingestion Form -->
+              <form id="admin-kb-form" class="lg:col-span-8 bento-card rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/70 dark:border-slate-800/80 pb-3">
+                  <div>
+                    <h4 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                      <i data-lucide="upload-cloud" class="w-4 h-4 text-uns-burgundy dark:text-rose-300"></i>
+                      Ingesta Normativa Web (HU11 &amp; HU12)
+                    </h4>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Carga un archivo PDF / TXT / MD o pega texto normativo para previsualizar chunks antes de vectorizar.</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div>
+                    <label for="admin-kb-fuente" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Fuente Documental</label>
+                    <input id="admin-kb-fuente" type="text" value="Directiva Académica Agroindustrial 2026" class="w-full uns-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" required />
+                  </div>
+                  <div>
+                    <label for="admin-kb-tipo" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Tipo de Documento</label>
+                    <select id="admin-kb-tipo" class="w-full uns-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white">
+                      <option value="Reglamento">Reglamento</option>
+                      <option value="TUPA">TUPA</option>
+                      <option value="Directiva">Directiva</option>
+                      <option value="Resolución">Resolución</option>
+                      <option value="Plan de Estudios">Plan de Estudios</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="admin-kb-identificador" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Identificador Normativo</label>
+                    <input id="admin-kb-identificador" type="text" placeholder="Ej. R.C.U. N.° 120-2026-UNS" class="w-full uns-input font-mono bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" required />
+                  </div>
+                  <div>
+                    <label for="admin-kb-seccion" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Sección / Capítulo</label>
+                    <input id="admin-kb-seccion" type="text" placeholder="Ej. Capítulo IV - Disposiciones Complementarias" class="w-full uns-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
+                  </div>
+                </div>
+
+                <div class="text-xs">
+                  <label for="admin-kb-file" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Archivo Oficial (PDF, TXT o MD)</label>
+                  <input id="admin-kb-file" type="file" accept=".pdf,.txt,.md" class="w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-uns-burgundy/15 file:text-uns-burgundy dark:file:text-rose-200 hover:file:bg-uns-burgundy/25 cursor-pointer" />
+                </div>
+
+                <div class="text-xs">
+                  <label for="admin-kb-raw-text" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">O pega texto normativo directamente:</label>
+                  <textarea id="admin-kb-raw-text" rows="4" placeholder="Artículo 1.- La presente directiva establece los lineamientos complementarios..." class="w-full uns-input bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700 rounded-xl p-3 text-slate-900 dark:text-white leading-relaxed"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                  <button id="admin-kb-preview-btn" type="submit" class="px-5 py-2.5 rounded-xl btn-uns-primary text-xs font-bold flex items-center gap-2">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                    <span>Previsualizar Chunks (HU11)</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Sources Summary -->
+              <div class="lg:col-span-4 bento-card rounded-2xl p-5 space-y-3">
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                  <i data-lucide="layers" class="w-4 h-4 text-sky-500"></i>
+                  Fuentes en Corpus (HU14)
+                </h4>
+                <div id="admin-kb-sources" class="space-y-2 max-h-[340px] overflow-y-auto custom-scrollbar"></div>
+              </div>
+            </div>
+
+            <!-- Editable Preview Chunks Section (HU11 -> HU12) -->
+            <div id="admin-kb-preview-section" class="hidden bento-card rounded-2xl p-5 space-y-4 border-uns-burgundy/35">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 dark:border-slate-800/80 pb-3">
+                <div class="flex items-center gap-2">
+                  <h4 class="font-bold text-sm text-slate-900 dark:text-white">Previsualización de Chunks Editables (HU11)</h4>
+                  <span id="admin-kb-preview-count" class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-uns-burgundy/12 text-uns-burgundy dark:text-rose-200">0 fragmentos</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="admin-kb-clear-preview-btn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                    Descartar
+                  </button>
+                  <button id="admin-kb-index-btn" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 cursor-pointer transition shadow-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>Vectorizar e Indexar en pgvector (HU12)</span>
+                  </button>
+                </div>
+              </div>
+              <div id="admin-kb-preview-list" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- ADMIN SUB-TAB 2: BANDEJA DE EXPEDIENTES (HU34) -->
+          <div id="admin-panel-tramites" class="hidden space-y-4">
+            <div id="admin-tramites-alert" class="hidden"></div>
+
+            <div class="bento-card p-3.5 rounded-2xl flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <label for="admin-tramites-estado" class="font-semibold text-slate-600 dark:text-slate-300">Estado:</label>
+                <select id="admin-tramites-estado" class="uns-input bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-900 dark:text-white">
+                  <option value="TODOS">Todos los estados</option>
+                  <option value="BORRADOR">BORRADOR</option>
+                  <option value="ENVIADO_MESA_PARTES">ENVIADO_MESA_PARTES</option>
+                  <option value="EN_EVALUACION">EN_EVALUACION</option>
+                  <option value="APROBADO">APROBADO</option>
+                  <option value="OBSERVADO">OBSERVADO</option>
+                </select>
+                <button id="admin-tramites-refresh" type="button" class="p-2 rounded-xl bento-card hover:border-uns-burgundy/50 text-slate-600 dark:text-slate-300 cursor-pointer" title="Actualizar bandeja">
+                  <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+              <div class="relative w-full sm:w-72">
+                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="admin-tramites-search" type="text" placeholder="Buscar expediente, alumno o código..." class="w-full uns-input bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-700 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white" />
+              </div>
+            </div>
+
+            <div id="admin-tramites-list" class="space-y-3"></div>
+          </div>
+
+          <!-- ADMIN SUB-TAB 3: ANALÍTICA, ROLES Y AUDITORÍA (HU35, HU36, HU04, SC-003) -->
+          <div id="admin-panel-analytics" class="hidden space-y-5">
+            <div id="admin-analytics-alert" class="hidden"></div>
+
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Indicadores Institucionales en Tiempo Real</span>
+              <button id="admin-analytics-refresh" type="button" class="px-3 py-1.5 rounded-xl bento-card hover:border-uns-burgundy/50 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>Actualizar Métricas</span>
+              </button>
+            </div>
+
+            <div id="admin-analytics-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+
+            <!-- 2 Chart.js Visualizations -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 bento-card rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="bar-chart-2" class="w-4 h-4 text-uns-burgundy dark:text-rose-300"></i>
+                    Trámites TUPA más solicitados (HU35)
+                  </h4>
+                  <span class="text-[10px] font-mono text-slate-400">Chart.js</span>
+                </div>
+                <div class="h-64 relative">
+                  <canvas id="admin-chart-tupa"></canvas>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 bento-card rounded-2xl p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                    <i data-lucide="pie-chart" class="w-4 h-4 text-emerald-500"></i>
+                    Consultas Frecuentes y Satisfacción (HU36)
+                  </h4>
+                  <span class="text-[10px] font-mono text-slate-400">RAG Analytics</span>
+                </div>
+                <div class="h-64 relative">
+                  <canvas id="admin-chart-rag"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gestión de Usuarios y Roles (HU04) -->
+            <div class="bento-card rounded-2xl p-5 space-y-3">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="users" class="w-4 h-4 text-uns-burgundy dark:text-rose-300"></i>
+                Gestión de Usuarios y Roles Institucionales (HU04)
+              </h4>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <tr>
+                      <th class="pb-2.5 pr-3">Usuario</th>
+                      <th class="pb-2.5 pr-3">Correo @uns.edu.pe</th>
+                      <th class="pb-2.5 pr-3">Código / Créditos</th>
+                      <th class="pb-2.5 pr-3">Rol Asignado</th>
+                      <th class="pb-2.5 text-right">Acción</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-users-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Auditoría de Seguridad SC-003 -->
+            <div class="bento-card rounded-2xl p-5 space-y-3">
+              <h4 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-rose-500"></i>
+                Registro de Auditoría de Seguridad y Acciones Administrativas (SC-003)
+              </h4>
+              <div class="overflow-x-auto max-h-80 overflow-y-auto custom-scrollbar">
+                <table class="w-full text-left text-xs">
+                  <thead class="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <tr>
+                      <th class="pb-2.5 pr-3">Fecha / Hora</th>
+                      <th class="pb-2.5 pr-3">Evento</th>
+                      <th class="pb-2.5 pr-3">Usuario</th>
+                      <th class="pb-2.5 pr-3">Endpoint</th>
+                      <th class="pb-2.5">Detalle</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-audit-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
     </main>
 
-    <!-- AUTH / STUDENT PROFILE MODAL -->
-    <div id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="modal-profile-title" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4">
-      <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl p-6 space-y-4 animate-fade-up">
+    <!-- INSTITUTIONAL AUTH & PROFILE MODAL (HU01, HU02, HU05, SC-002) -->
+    <div id="profile-modal" role="dialog" aria-modal="true" aria-labelledby="modal-profile-title" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+      <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 shadow-2xl p-6 space-y-4 animate-fade-up my-auto">
+        <!-- Modal Header -->
         <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-full bg-white p-0.5 flex items-center justify-center shadow-md shadow-uns-burgundy/25 ring-2 ring-uns-burgundy/35 overflow-hidden flex-shrink-0">
               <img src="/static/assets/uns-logo.jpg" alt="Escudo UNS" class="w-full h-full object-contain rounded-full" />
             </div>
             <div>
-              <h3 id="modal-profile-title" class="font-bold text-sm text-slate-900 dark:text-white">Perfil del Estudiante</h3>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400">Datos para validación y redacción oficial de trámites</p>
+              <h3 id="modal-profile-title" class="font-bold text-sm text-slate-900 dark:text-white">Acceso Institucional UNS</h3>
+              <p id="modal-profile-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400">Autenticación oficial @uns.edu.pe</p>
             </div>
           </div>
-          <button id="modal-close-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition" aria-label="Cerrar modal de perfil">
+          <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer transition" aria-label="Cerrar modal">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
-        <!-- Inline Error Banner -->
-        <div id="modal-validation-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-xs font-medium"></div>
+        <!-- 3-Mode Tab Bar -->
+        <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80">
+          <button id="auth-tab-login" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-bold btn-uns-primary text-center">Iniciar Sesión</button>
+          <button id="auth-tab-register" type="button" class="flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer text-center">Crear Cuenta</button>
+          <button id="auth-tab-profile" type="button" class="hidden flex-1 py-2 px-3 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer text-center">Mi Perfil</button>
+        </div>
 
-        <div class="space-y-3 text-xs">
-          <div>
-            <label for="modal-nombres" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Nombres</label>
-            <input id="modal-nombres" type="text" class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
-          </div>
-          <div>
-            <label for="modal-apellidos" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Apellidos</label>
-            <input id="modal-apellidos" type="text" class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
+        <!-- Inline Error / Success Banners -->
+        <div id="modal-validation-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-200 text-xs font-medium"></div>
+        <div id="modal-validation-success" class="hidden p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-200 text-xs font-medium"></div>
+
+        <!-- PANEL 1: INICIAR SESIÓN (HU02) -->
+        <div id="auth-panel-login" class="space-y-4">
+          <form id="auth-login-form" class="space-y-3 text-xs">
             <div>
-              <label for="modal-codigo" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Código (10 dígitos)</label>
-              <input id="modal-codigo" type="text" maxlength="10" placeholder="0202314040" class="w-full font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
+              <label for="login-email" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Correo Institucional (@uns.edu.pe)</label>
+              <input id="login-email" type="email" placeholder="estudiante@uns.edu.pe" autocomplete="email" class="w-full uns-input font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" required />
             </div>
             <div>
-              <label for="modal-dni" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">DNI (8 dígitos)</label>
-              <input id="modal-dni" type="text" maxlength="8" placeholder="73458921" class="w-full font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
+              <label for="login-password" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Contraseña</label>
+              <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" class="w-full uns-input bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" required />
             </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="modal-ciclo" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Ciclo Actual</label>
-              <select id="modal-ciclo" class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white">
-                <option value="I Ciclo">I Ciclo</option>
-                <option value="II Ciclo">II Ciclo</option>
-                <option value="III Ciclo">III Ciclo</option>
-                <option value="IV Ciclo">IV Ciclo</option>
-                <option value="V Ciclo">V Ciclo</option>
-                <option value="VI Ciclo">VI Ciclo</option>
-                <option value="VII Ciclo">VII Ciclo</option>
-                <option value="VIII Ciclo" selected>VIII Ciclo</option>
-                <option value="IX Ciclo">IX Ciclo</option>
-                <option value="X Ciclo">X Ciclo</option>
-                <option value="Egresado">Egresado</option>
-              </select>
+            <button id="login-submit-btn" type="submit" class="w-full py-2.5 rounded-xl btn-uns-primary font-bold text-xs flex items-center justify-center gap-2">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Ingresar a Nexus IA</span>
+            </button>
+          </form>
+
+          <!-- Quick-Fill Demo Accounts Pills -->
+          <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Acceso Rápido Demostración (Clave: NexusUNS2026!)</p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-demo-account="estudiante" class="px-2 py-2 rounded-xl border border-sky-500/30 bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-[11px] font-bold cursor-pointer transition">
+                Estudiante
+              </button>
+              <button type="button" data-demo-account="docente_tutor" class="px-2 py-2 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[11px] font-bold cursor-pointer transition">
+                Docente Tutor
+              </button>
+              <button type="button" data-demo-account="admin" class="px-2 py-2 rounded-xl border border-uns-burgundy/35 bg-uns-burgundy/12 hover:bg-uns-burgundy/20 text-uns-burgundy dark:text-rose-200 text-[11px] font-bold cursor-pointer transition">
+                Administrador
+              </button>
             </div>
-            <div>
-              <label for="modal-telefono" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Teléfono</label>
-              <input id="modal-telefono" type="text" placeholder="943456789" class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white" />
-            </div>
-          </div>
-          <div>
-            <label for="modal-correo" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Correo Institucional (@uns.edu.pe)</label>
-            <input id="modal-correo" type="email" placeholder="usuario@uns.edu.pe" class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono" />
           </div>
         </div>
 
-        <div class="pt-2">
-          <button id="modal-save-btn" class="w-full py-2.5 rounded-xl btn-uns-primary font-semibold text-xs">
-            Guardar Perfil y Continuar
-          </button>
+        <!-- PANEL 2: CREAR CUENTA (HU01) -->
+        <div id="auth-panel-register" class="hidden">
+          <form id="auth-register-form" class="space-y-2.5 text-xs">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="reg-nombres" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Nombres</label>
+                <input id="reg-nombres" type="text" placeholder="Kenneth Alessandro" class="w-full uns-input bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+              </div>
+              <div>
+                <label for="reg-apellidos" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Apellidos</label>
+                <input id="reg-apellidos" type="text" placeholder="Murriel Zarzosa" class="w-full uns-input bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="reg-codigo" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Código UNS (10 díg.)</label>
+                <input id="reg-codigo" type="text" maxlength="10" placeholder="0202314040" class="w-full uns-input font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+              </div>
+              <div>
+                <label for="reg-dni" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">DNI (8 dígitos)</label>
+                <input id="reg-dni" type="text" maxlength="8" placeholder="73458921" class="w-full uns-input font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+              </div>
+            </div>
+
+            <div>
+              <label for="reg-email" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Correo Institucional (@uns.edu.pe)</label>
+              <input id="reg-email" type="email" placeholder="alumno@uns.edu.pe" class="w-full uns-input font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+            </div>
+
+            <div>
+              <label for="reg-password" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Contraseña (mín. 8 caracteres)</label>
+              <input id="reg-password" type="password" minlength="8" placeholder="Mínimo 8 caracteres" class="w-full uns-input bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="reg-ciclo" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Ciclo</label>
+                <select id="reg-ciclo" class="w-full uns-input bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white">
+                  <option value="I Ciclo">I Ciclo</option>
+                  <option value="II Ciclo">II Ciclo</option>
+                  <option value="III Ciclo">III Ciclo</option>
+                  <option value="IV Ciclo">IV Ciclo</option>
+                  <option value="V Ciclo">V Ciclo</option>
+                  <option value="VI Ciclo">VI Ciclo</option>
+                  <option value="VII Ciclo">VII Ciclo</option>
+                  <option value="VIII Ciclo" selected>VIII Ciclo</option>
+                  <option value="IX Ciclo">IX Ciclo</option>
+                  <option value="X Ciclo">X Ciclo</option>
+                  <option value="Egresado">Egresado</option>
+                </select>
+              </div>
+              <div>
+                <label for="reg-creditos" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Créditos (0-260)</label>
+                <input id="reg-creditos" type="number" min="0" max="260" value="145" class="w-full uns-input font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+              </div>
+              <div>
+                <label for="reg-telefono" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Teléfono</label>
+                <input id="reg-telefono" type="text" placeholder="943456789" class="w-full uns-input bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" />
+              </div>
+            </div>
+
+            <button id="register-submit-btn" type="submit" class="w-full mt-2 py-2.5 rounded-xl btn-uns-primary font-bold text-xs flex items-center justify-center gap-2">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              <span>Registrar Cuenta Institucional</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- PANEL 3: MI PERFIL (HU05 — WHEN LOGGED IN) -->
+        <div id="auth-panel-profile" class="hidden space-y-3">
+          <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-800/60 text-xs">
+            <span class="text-slate-500 dark:text-slate-400 font-medium">Rol Institucional:</span>
+            <span id="modal-current-role-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full border">Estudiante</span>
+          </div>
+
+          <form id="auth-profile-form" class="space-y-2.5 text-xs">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="modal-nombres" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Nombres</label>
+                <input id="modal-nombres" type="text" class="w-full uns-input bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+              </div>
+              <div>
+                <label for="modal-apellidos" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Apellidos</label>
+                <input id="modal-apellidos" type="text" class="w-full uns-input bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="modal-codigo" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Código (10 dígitos)</label>
+                <input id="modal-codigo" type="text" maxlength="10" class="w-full uns-input font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+              </div>
+              <div>
+                <label for="modal-dni" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">DNI (8 dígitos)</label>
+                <input id="modal-dni" type="text" maxlength="8" class="w-full uns-input font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="modal-ciclo" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Ciclo Actual</label>
+                <select id="modal-ciclo" class="w-full uns-input bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white">
+                  <option value="I Ciclo">I Ciclo</option>
+                  <option value="II Ciclo">II Ciclo</option>
+                  <option value="III Ciclo">III Ciclo</option>
+                  <option value="IV Ciclo">IV Ciclo</option>
+                  <option value="V Ciclo">V Ciclo</option>
+                  <option value="VI Ciclo">VI Ciclo</option>
+                  <option value="VII Ciclo">VII Ciclo</option>
+                  <option value="VIII Ciclo">VIII Ciclo</option>
+                  <option value="IX Ciclo">IX Ciclo</option>
+                  <option value="X Ciclo">X Ciclo</option>
+                  <option value="Egresado">Egresado</option>
+                </select>
+              </div>
+              <div>
+                <label for="modal-telefono" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Teléfono</label>
+                <input id="modal-telefono" type="text" class="w-full uns-input bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" />
+              </div>
+            </div>
+
+            <div>
+              <label for="modal-creditos" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Créditos Aprobados (0–260 • Validación Art. 15 PPP)</label>
+              <input id="modal-creditos" type="number" min="0" max="260" class="w-full uns-input font-mono bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl p-2 text-slate-900 dark:text-white" required />
+              <p id="modal-creditos-hint" class="text-[10px] text-slate-500 mt-1"></p>
+            </div>
+
+            <div>
+              <label for="modal-correo" class="block font-semibold text-slate-700 dark:text-slate-300 mb-1">Correo Institucional</label>
+              <input id="modal-correo" type="email" readonly class="w-full font-mono bg-slate-100 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 rounded-xl p-2 text-slate-500 dark:text-slate-400 cursor-not-allowed" />
+            </div>
+
+            <div class="pt-2 flex items-center gap-2">
+              <button id="modal-logout-btn" type="button" class="px-3.5 py-2.5 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition">
+                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                <span>Salir</span>
+              </button>
+              <button id="modal-save-btn" type="submit" class="flex-1 py-2.5 rounded-xl btn-uns-primary font-bold text-xs flex items-center justify-center gap-1.5">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                <span>Guardar Cambios</span>
+              </button>
+            </div>
+          </form>
         </div>
       </div>
     </div>

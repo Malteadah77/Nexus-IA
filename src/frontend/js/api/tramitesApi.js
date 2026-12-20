@@ -1,4 +1,4 @@
-import { apiUrl } from './client.js';
+import { apiUrl, authFetch } from './client.js';
 
 export async function fetchTupaCatalog() {
   const res = await fetch(apiUrl('/api/tramites/catalogo'));
@@ -18,38 +18,42 @@ export async function fetchTupaCatalog() {
   }));
 }
 
+export async function fetchUserTramites(codigo = null) {
+  const qs = codigo ? `?codigo=${encodeURIComponent(codigo)}` : '';
+  const res = await authFetch(`/api/tramites${qs}`, { method: 'GET' });
+  return res.json();
+}
+
 export async function generateFutPdfBlob(payload) {
-  const res = await fetch(apiUrl('/api/tramites/fut-pdf'), {
+  const res = await authFetch('/api/tramites/fut-pdf', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   });
-  if (!res.ok) throw new Error(`Error generando PDF: ${res.status}`);
   return res.blob();
 }
 
 export async function registerTramite(payload) {
-  const res = await fetch(apiUrl('/api/tramites/crear'), {
+  const res = await authFetch('/api/tramites/crear', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload)
   });
-  if (!res.ok) throw new Error(`Error creando trámite: ${res.status}`);
   return res.json();
 }
 
 export async function patchTramiteStatus(expId, { nuevo_estado, observacion, autor }) {
-  const res = await fetch(apiUrl(`/api/tramites/${encodeURIComponent(expId)}/estado`), {
+  const res = await authFetch(`/api/tramites/${encodeURIComponent(expId)}/estado`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ nuevo_estado, observacion, autor })
   });
-  if (!res.ok) throw new Error(`Error actualizando estado: ${res.status}`);
   return res.json();
 }
 
 export async function fetchExpedientePdfBlob(expId) {
-  const res = await fetch(apiUrl(`/api/tramites/${encodeURIComponent(expId)}/pdf`));
-  if (!res.ok) throw new Error(`Error descargando PDF: ${res.status}`);
+  const res = await authFetch(`/api/tramites/${encodeURIComponent(expId)}/pdf`, {
+    method: 'GET'
+  });
   return res.blob();
 }

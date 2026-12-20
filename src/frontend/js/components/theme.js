@@ -10,6 +10,7 @@ export function applyTheme() {
     themeIcon.setAttribute('data-lucide', state.darkMode ? 'sun' : 'moon');
   }
   triggerLucide();
+  window.dispatchEvent(new CustomEvent('nexus:theme-changed', { detail: { darkMode: state.darkMode } }));
 }
 
 export function initTheme() {
