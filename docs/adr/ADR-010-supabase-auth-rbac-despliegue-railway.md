@@ -1,8 +1,8 @@
 # ADR-010: Evolución a Supabase Auth, Control RBAC con Postgres RLS y Despliegue Unificado HTTPS en Railway
 
-- **Estado:** Aceptado e Implementado (reemplaza y evoluciona a `ADR-002`)
-- **Fecha:** 2026-12-14
-- **Proyecto:** Nexus IA (`PY-AGRO-2026-C5`) — Grupo C5
+- **Estado:** Aceptado, Implementado y Verificado en Producción (`v3.0.0` — `https://nexus-ia-web-production.up.railway.app`)
+- **Fecha:** 2026-12-14 (verificado en despliegue productivo 2026-12-20)
+- **Proyecto:** Nexus IA (`PY-AGRO-2026-C5`) — Grupo C5 · `v3.0.0` (121/121 SP · 384 h)
 - **Autores:** Murriel Zarzosa (PO), Gonzales Montalvo (SM), Alejos Ponce (Dev)
 - **Trazabilidad:** Evolución de `ADR-002` y `ADR-005` · `HU01`, `HU02`, `HU04`, `HU05`, `HU21`, `HU32`, `HU34`–`HU36`, `HU39`, `HU40`, `HU44`, `SC-002`
 
@@ -47,8 +47,8 @@ Adicionalmente, aunque la planificación temprana contemplaba un despliegue sepa
 
 ### 4. Despliegue Unificado HTTPS/TLS en Railway + CI con GitHub Actions
 * Dado que el frontend modular ES6 (`ADR-005`) no requiere compilación Node.js ni SSR, **FastAPI sirve tanto la API REST/SSE (`/api/*`) como la aplicación web SPA (`/`, `/static/*`) desde un único origen** empaquetado en un contenedor **`Dockerfile`** con configuración declarativa **`railway.json`**.
-* El despliegue en **Railway** provee certificados **HTTPS/TLS automáticos**, reinicio ante fallos (*healthcheck* `/health`) y gestión segura de secretos mediante variables de entorno (`GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_JWT_SECRET`, `CORS_ORIGINS`), eliminando por completo fugas de credenciales en Git (`ADR-007`) y errores CORS cross-origin.
-* Se configura un pipeline de Integración Continua en **GitHub Actions** (`.github/workflows/ci.yml`) que valida sintaxis y ejecuta la suite de pruebas automatizadas (`pytest`) en cada `push` y `pull_request` antes de promover cambios a producción (`HU39`, `HU44`).
+* El despliegue productivo en **Railway** —activo y verificado en **`https://nexus-ia-web-production.up.railway.app`** (con verificación de estado en `/api/health`)— provee certificados **HTTPS/TLS automáticos**, reinicio ante fallos (*healthcheck* `/api/health`) y gestión segura de secretos mediante variables de entorno (`GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, `CORS_ORIGINS`), eliminando por completo fugas de credenciales en Git (`ADR-007`) y errores CORS cross-origin.
+* Se configura un pipeline de Integración Continua en **GitHub Actions** (`.github/workflows/ci.yml`) que valida sintaxis y ejecuta las suites automatizadas (**21/21 PASS**: `test_fase4_tramites.py` 5/5, `test_rag_pipeline.py` 7/7, `test_unidad3_security_rbac.py` 9/9) antes de promover cambios a producción (`HU39`, `HU44`), complementado con un benchmark concurrente de 24 peticiones (`24/24 OK`, RAG `avg = 1,666.31 ms`, `p95 = 2,024.30 ms < 4,000 ms`).
 
 ---
 
